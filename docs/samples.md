@@ -268,18 +268,18 @@ suppliers, branches and logos, and seeded factories over them. Everything of Vel
 
 ### 20.1 server-providers
 
-**Scenario.** The web shop's API runs on Fastify, and the same application runs as a Lambda function for a campaign page. The product photos are static files, also on the function. A missing bike shows the shop's own error page by its name.
+**Scenario.** The web shop's API runs on Fastify, and the same application runs as a Lambda function for a campaign page. The product photos are static files, also on the function. A missing bike shows the shop's own error page by its name. `GET /categories/all` lists every category while `GET /categories/:category` shows one, whichever file was loaded first, and a route someone forgot to secure is named at startup and stays closed in production.
 
 | Feature | Repo | Tests | Needs | Status |
 | --- | --- | --- | --- | --- |
 | The same application on Express, Fastify, `node:http` and functions | server | express, fastify, aws suites [1.1] | none | todo |
 | A server without a framework: `@leyyo/server-node` | server | node/node.test [1.1] | none | todo |
-| Lambda, Azure Functions and Cloud Run functions without an adapter | server | aws, azure, gcp handler.test [2.1] | none (deploy: account) | todo |
+| Lambda, Azure Functions and Cloud Run functions without an adapter | server | aws, azure, gcp handler.test [2.1]; base/node-runtime.test [10.1] | none (deploy: account) | todo |
 | Paths that cannot slip past a gateway rule | server | base/http.test [1.22], [1.11] | none | todo |
 | Static files served by Leyyo, on functions too | server | base/http.test [1.20] | none | todo |
 | Pages from templates, with error pages by name | server | render/render.test [1.1]-[1.4] | none | todo |
-| Routes matched by specificity on every provider (planned) | server | – | none | todo |
-| Route checks at startup (planned) | server | base/http.test [1.2.7] (part) | none | todo |
+| Routes matched by specificity on every provider | server | node, express, fastify, aws, azure, gcp suites [1.2]; base/route-checks.test [11.1], [11.2] | none | todo |
+| Route checks at startup | server | base/route-checks.test [11.3], [11.4]; base/http.test [1.2.7] | none | todo |
 | Route style warnings and legacy APIs (planned) | server | – | none | todo |
 | More providers (planned) | server | – | none | todo |
 | Every platform by its name: the platform catalog (planned) | server | – | none | todo |
@@ -774,7 +774,7 @@ suppliers, branches and logos, and seeded factories over them. Everything of Vel
 
 ### 60.1 authentication
 
-**Scenario.** Customers sign in with tokens of the identity provider, the branches' point-of-sale terminals use API keys, the accountant's tool uses Basic, and the services call each other with client-credential tokens.
+**Scenario.** Customers sign in with tokens of the identity provider, the branches' point-of-sale terminals use API keys, the accountant's tool uses Basic, and the services call each other with client-credential tokens. The newsletter's unsubscribe link and the e-mail verification link need no sign-in: they are signed, and the verification link expires after a day.
 
 | Feature | Repo | Tests | Needs | Status |
 | --- | --- | --- | --- | --- |
@@ -790,7 +790,7 @@ suppliers, branches and logos, and seeded factories over them. Everything of Vel
 | Passport strategies and claims mappers (planned) | security | – | none | todo |
 | `@ApiKey` per route (planned) | security | – | none | todo |
 | Basic only over TLS (planned) | security | – | none | todo |
-| Signed URLs (planned) | server | – | none | todo |
+| Signed URLs | server | base/signed-url.test [9.1]; protect: base/protect.test [1.6] | none | todo |
 
 ### 60.2 authorization
 
