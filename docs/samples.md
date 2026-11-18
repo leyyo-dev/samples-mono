@@ -160,6 +160,7 @@ each feature.
 | One middleware model on every transport | common | core/handler.test [10.3.1], [10.3.6] | none | todo |
 | Time limits on every call | common | core/handler.test [10.3.4], [10.3.5] | none | todo |
 | Tasks that run with the application's config | common | core/tasks.test [47.1] | none | todo |
+| Wrapping any method of a service in order | common | core/method-interceptor.test [57.1] | none | todo |
 | Retries, breakers, transactions and caching on methods (planned) | common | – | redis | todo |
 | Connections by DI token (planned) | mqtt | – | none | todo |
 
