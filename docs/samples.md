@@ -148,7 +148,7 @@ each feature.
 | --- | --- | --- | --- | --- |
 | Developer errors that guide | common | core/developer-guide.test [40.1] | none | todo |
 | Problems only a developer can fix, in `.TODO.md` | common | core/developer-todos.test [58.1] | none | todo |
-| Developer warnings that can be silenced on purpose (planned) | common | core/developer-warning.test [45.1] | none | todo |
+| Developer warnings that can be silenced on purpose | common | core/developer-warning.test [45.1], [45.3], [45.4]; core/override.test [26.1.5] | none | todo |
 | One error body, filters, and RFC 9457 when asked | server | base/error-filters.test [3.1]-[3.3] | none | todo |
 | Deciding what an error becomes | util | enveloper/enveloper.test [1.1]-[1.5] | none | todo |
 
@@ -165,7 +165,6 @@ each feature.
 | Time limits on every call | common | core/handler.test [10.3.4], [10.3.5] | none | todo |
 | Tasks that run with the application's config | common | core/tasks.test [47.1] | none | todo |
 | Wrapping any method of a service in order | common | core/method-interceptor.test [57.1] | none | todo |
-| Caching on methods: `@Cacheable` (planned) | common | – | redis | todo |
 | Connections by DI token (planned) | mqtt | – | none | todo |
 
 ### 10.6 config
@@ -695,7 +694,6 @@ each feature.
 | Passport strategies and claims mappers (planned) | security | – | none | todo |
 | `@ApiKey` per route (planned) | security | – | none | todo |
 | Basic only over TLS (planned) | security | – | none | todo |
-| A data protection key ring (planned) | common | – | postgres | todo |
 | Signed URLs (planned) | server | – | none | todo |
 
 ### 60.2 authorization
@@ -822,7 +820,7 @@ each feature.
 | `leyyo caches` | cli | base/caches.test [13.3] | none | todo |
 | Editor support (planned) | cli | – | none | todo |
 | Editor support for templates (planned) | template | – | none | todo |
-| Size limits in ESLint (planned) | cli | – | none | todo |
+| Size limits in ESLint | cli | eslint/rules.test [1.1]-[1.3]; base/doctor.test [7.1.8] | none | todo |
 | `leyyo migrate nest` (planned) | cli | – | none | todo |
 
 ### 80.2 codegen
