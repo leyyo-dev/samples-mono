@@ -462,6 +462,7 @@ each feature.
 | Timeouts that stop waiting forever, and stop the server too | sql | postgres [3.2], [6.3]; mysql [6.1] | postgres | todo |
 | knex and Kysely on the same connection | sql | knex/knex.test [2.1], [2.6]; kysely [2.1] | none (sqlite) | todo |
 | Transactions on service methods: `@Transactional` | sql | sqlite/sqlite.test [3.1.6], [3.4] | none (sqlite) | todo |
+| Migrations and seeds: `@leyyo/sql-migrate` | sql | migrate/migrate.test [2.1]-[2.5]; migrate/postgres.test [3.1.1] | none (sqlite); postgres for the lock | todo |
 | A shared suite every driver passes | sql | sqlite/sqlite.test [2] | none | todo |
 | Health, metrics and lifecycle hooks of every connection | sql | base/health.test [5.1]; base/metrics.test [6.1] | none | todo |
 
@@ -794,7 +795,7 @@ each feature.
 | `leyyo doctor` | cli | base/doctor.test [7.1] | none | todo |
 | The static manifest and `leyyo list` | cli | manifest/manifest.test [1.1]-[1.3]; base/list.test [10.1] | none | todo |
 | `leyyo info` and `leyyo update` | cli | base/deps.test [6.1] | none | todo |
-| `leyyo run`: tasks of an application | cli | base/start-add.test [8.3]; runner/runner.test [1.1] | none | todo |
+| `leyyo run`: tasks of an application | cli | base/start-add.test [8.3], [8.1.4] (`migrate`, `seed`, `start --migrate`); runner/runner.test [1.1] | none | todo |
 | Commands the packages bring: `openapi`, `asyncapi`, `template` | cli | base/list.test [10.1.2]; doc base/doc.test [1.6] | none | todo |
 | Documents without starting the application | doc | base/doc.test [1.6] | none | todo |
 | Previewing a template from the command line | template | base/template-cli.test [3.1] | none | todo |
@@ -819,6 +820,7 @@ each feature.
 | Suites every package and every driver passes | test | base/data-source-core.test; guard-chain.test | none | todo |
 | Fake servers and temp folders that clean up after themselves | test | base/helpers.test [8.1]-[8.5] | none | todo |
 | One reset for every package | test | common core/test-resets.test [37.1] | none | todo |
+| Test records from factories | test | base/factory.test [13.1]-[13.7] | none | todo |
 | Assets next to a bundle | cli | build/deps.test [3.3] | none | todo |
 
 ### 80.3 cluster-release
