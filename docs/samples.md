@@ -148,7 +148,7 @@ each feature.
 | --- | --- | --- | --- | --- |
 | Developer errors that guide | common | core/developer-guide.test [40.1] | none | todo |
 | Problems only a developer can fix, in `.TODO.md` | common | core/developer-todos.test [58.1] | none | todo |
-| Developer warnings that can be silenced on purpose | common | core/developer-warning.test [45.1], [45.3], [45.4]; core/override.test [26.1.5] | none | todo |
+| Developer warnings that can be silenced on purpose | common | core/developer-warning.test [45.1], [45.3], [45.4], [45.5]; core/infer.test [53.12.2]; core/override.test [26.1.5] | none | todo |
 | One error body, filters, and RFC 9457 when asked | server | base/error-filters.test [3.1]-[3.3] | none | todo |
 | Deciding what an error becomes | util | enveloper/enveloper.test [1.1]-[1.5] | none | todo |
 
