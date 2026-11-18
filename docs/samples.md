@@ -34,6 +34,10 @@ with `velo.` and then the service, like Leyyo's own `leyyo.` (`velo.catalog.Bike
 neighbour (the rental fleet, the workshop, the supplier). The tiers grow the shop: one service at
 00.1, the whole chain at 90.1. A new sample gets its scenario in the same story.
 
+Its data comes from `@leyyo/test-velo` (leyyo/test-mono): the cities, people, brands, models,
+suppliers, branches and logos, and seeded factories over them. Everything of Velo is made up; see
+[Velo is made up](https://github.com/leyyonet/test-mono/blob/main/docs/velo.md).
+
 ## Tiers and samples
 
 | Tier | Sample | Shows |
@@ -907,7 +911,7 @@ neighbour (the rental fleet, the workshop, the supplier). The tiers grow the sho
 
 ### 80.1 cli-tour
 
-**Scenario.** A new developer joins the bike shop's team. `leyyo dev` starts PostgreSQL, Redis and the trace dashboard, `leyyo doctor` points out what is wrong, and `leyyo migrate` and `leyyo seed` load the demo catalog. `leyyo editor` gives the editor the tasks of the release commands and the schemas of the texts and `velo.orders.StockSettings`, and ESLint marks a topic `Orders.OrderPlaced` while it is typed, offering `orders.order-placed`.
+**Scenario.** A new developer joins the bike shop's team. `leyyo dev` starts PostgreSQL, Redis and the trace dashboard, `leyyo doctor` points out what is wrong, and `leyyo migrate` and `leyyo seed` load the demo catalog. `leyyo editor` gives the editor the tasks of the release commands and the schemas of the texts and `velo.orders.StockSettings`, and ESLint marks a topic `Orders.OrderPlaced` while it is typed, offering `orders.order-placed`. In the editor, `@leyyo/cli-ts` completes `FQN.of('OutOfStockError')` in the new error class of the orders service and warns that `velo.orders.OrderDto` is defined twice.
 
 | Feature | Repo | Tests | Needs | Status |
 | --- | --- | --- | --- | --- |
@@ -923,7 +927,9 @@ neighbour (the rental fleet, the workshop, the supplier). The tiers grow the sho
 | Catalog files and `leyyo texts export` / `send` | i18n | base/catalog-files.test [4.1], [4.2] | none | todo |
 | `leyyo caches` | cli | base/caches.test [13.3] | none | todo |
 | Editor support: the naming rules of `@leyyo/cli-eslint`, `@leyyo/cli-schemas` and `leyyo editor` | cli | eslint/source-rules.test [2.1]-[2.6]; base/doctor.test [7.1.9]; schemas/schemas.test [1.1]; base/editor.test [17.1]; manifest/names.test [17.1] | none | todo |
-| Editor support: the TypeScript plugin `@leyyo/cli-ts` and the areas' editor features (planned) | cli | – | none | todo |
+| Editor support: the TypeScript plugin `@leyyo/cli-ts` (FQN completions, the `leyyo.fqn.name`, `twice` and `scope` warnings, the quick fix "add FQN" running `leyyo generate fqn`) and `leyyo editor` adding it to the tsconfig | cli | ts/plugin.test [1.1], [1.3]; base/editor.test [17.1.5]; base/new.test [5.1.6]; manifest/names.test [17.1.5] | none | todo |
+| Editor support of an area through `"leyyo": { "editor" }` (the contract and its loading) | cli | ts/plugin.test [1.2] | none | todo |
+| Editor support: the areas' own editor features (planned) | cli | – | none | todo |
 | Editor support for templates (planned) | template | – | none | todo |
 | Size limits in ESLint | cli | eslint/rules.test [1.1]-[1.3]; base/doctor.test [7.1.8] | none | todo |
 | `leyyo migrate nest` (planned) | cli | – | none | todo |
@@ -944,6 +950,7 @@ neighbour (the rental fleet, the workshop, the supplier). The tiers grow the sho
 | Fake servers and temp folders that clean up after themselves | test | base/helpers.test [8.1]-[8.5] | none | todo |
 | One reset for every package | test | common core/test-resets.test [37.1] | none | todo |
 | Test records from factories | test | base/factory.test [13.1]-[13.7] | none | todo |
+| One made-up world for every test and sample: Velo | test | velo/velo.test [1.1]-[1.6] | none | todo |
 | Assets next to a bundle | cli | build/deps.test [3.3] | none | todo |
 
 ### 80.3 cluster-release
