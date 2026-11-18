@@ -907,7 +907,7 @@ neighbour (the rental fleet, the workshop, the supplier). The tiers grow the sho
 
 ### 80.1 cli-tour
 
-**Scenario.** A new developer joins the bike shop's team. `leyyo dev` starts PostgreSQL, Redis and the trace dashboard, `leyyo doctor` points out what is wrong, and `leyyo migrate` and `leyyo seed` load the demo catalog.
+**Scenario.** A new developer joins the bike shop's team. `leyyo dev` starts PostgreSQL, Redis and the trace dashboard, `leyyo doctor` points out what is wrong, and `leyyo migrate` and `leyyo seed` load the demo catalog. `leyyo editor` gives the editor the tasks of the release commands and the schemas of the texts and `velo.orders.StockSettings`, and ESLint marks a topic `Orders.OrderPlaced` while it is typed, offering `orders.order-placed`.
 
 | Feature | Repo | Tests | Needs | Status |
 | --- | --- | --- | --- | --- |
@@ -922,7 +922,8 @@ neighbour (the rental fleet, the workshop, the supplier). The tiers grow the sho
 | `leyyo texts export` and `send` | cli | base/text-catalogs.test [11.1], [11.2] | none | todo |
 | Catalog files and `leyyo texts export` / `send` | i18n | base/catalog-files.test [4.1], [4.2] | none | todo |
 | `leyyo caches` | cli | base/caches.test [13.3] | none | todo |
-| Editor support (planned) | cli | – | none | todo |
+| Editor support: the naming rules of `@leyyo/cli-eslint`, `@leyyo/cli-schemas` and `leyyo editor` | cli | eslint/source-rules.test [2.1]-[2.6]; base/doctor.test [7.1.9]; schemas/schemas.test [1.1]; base/editor.test [17.1]; manifest/names.test [17.1] | none | todo |
+| Editor support: the TypeScript plugin `@leyyo/cli-ts` and the areas' editor features (planned) | cli | – | none | todo |
 | Editor support for templates (planned) | template | – | none | todo |
 | Size limits in ESLint | cli | eslint/rules.test [1.1]-[1.3]; base/doctor.test [7.1.8] | none | todo |
 | `leyyo migrate nest` (planned) | cli | – | none | todo |
