@@ -545,6 +545,7 @@ each feature.
 | Writes guarded by a revision | cache | suite [n.2]; aside/cache-aside.test [2.2] | redis | todo |
 | Secondary keys that never lead to the wrong value | cache | suite [n.3]; aside/cache-aside.test [2.3] | redis | todo |
 | Cache-aside for any value, done once | cache | aside/cache-aside.test [2.1]-[2.5] | none | todo |
+| Caching a service method: `@Cacheable` | cache | aside/cacheable.test [3.1], [3.2] | none | todo |
 | A cache failure is a miss, and busy is not down | cache | base/errors.test [10.1]; redis/timeout.test [7.1] | redis | todo |
 | One server, a Cluster or a proxy, said where it is set up | cache | redis/cluster.test [5]; redis/single-server.test [6.1] | redis | todo |
 | A memory cache and a shared suite | cache | base/memory.test [2] | none | todo |
