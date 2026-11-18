@@ -588,7 +588,7 @@ suppliers, branches and logos, and seeded factories over them. Everything of Vel
 
 ### 50.5 entity-catalog
 
-**Scenario.** Bike, Brand, Branch, Customer and Order are entities. An order embeds the bike and the branch as portions, so a report needs no join, and the select boxes of the admin read pairs. A removed product goes to the trash and comes back, every franchise is an isolation, product names are translated, and every write leaves its event in the outbox.
+**Scenario.** Bike, Brand, Branch, Customer and Order are entities. An order embeds the bike and the branch as portions, so a report needs no join, and the select boxes of the admin read pairs. A removed product goes to the trash and comes back, every franchise is an isolation, product names are translated, and every write leaves its event in the outbox: a history service hears who moved a repair ticket of the workshop to "in progress" and when, the customer's e-mail protected. The operations team of the rental fleet reads the rentals of several branches at once through `across`, with its permission and a log line per read.
 
 | Feature | Repo | Tests | Needs | Status |
 | --- | --- | --- | --- | --- |
@@ -600,7 +600,7 @@ suppliers, branches and logos, and seeded factories over them. Everything of Vel
 | Related values going in and out | entity | base/relations.test [15.2], [15.3] | none | todo |
 | One read per target entity: batches, request memo, pair caches | entity | base/relations.test [15.4], [15.7] | none | todo |
 | Polymorphic relations | entity | base/relations.test [15.1.2]-[15.1.4] | none | todo |
-| Multi-tenancy that fails closed | entity | base/repo.test [2.2]; base/isolation-keys.test [19.2] | none | todo |
+| Multi-tenancy that fails closed | entity | base/repo.test [2.2]; base/isolation-keys.test [19.2], [19.3] | none | todo |
 | Keys that start with the isolation, for Cosmos DB partitions | entity | base/isolation-keys.test [19.1] | cosmos-emulator | todo |
 | Trash as an operation, with recover and purge | entity | base/repo.test [2.6]; base/portions.test [12.3] | none | todo |
 | Unique fields on every store | entity | base/repo.test [2.3]; base/unique.test | none | todo |
@@ -618,8 +618,8 @@ suppliers, branches and logos, and seeded factories over them. Everything of Vel
 | Entity resolvers in one line | graphql | entity graphql/entity-resolver.test [1.1] | none | todo |
 | Loops in the application lifecycle | entity | base/outbox.test [6.5.1], [6.5.2] | none | todo |
 | Lifecycle hooks, observers and notifications (planned) | entity | base/repo.test [2.10] (part) | none | todo |
-| History of `@InHistory` fields (planned) | entity | – | none | todo |
-| Explicit reads across isolations: `repo.across(...)` (planned) | entity | – | none | todo |
+| Lifecycle events for a history service: `{entity}.record-created`, `.record-updated` (changed fields, `@InHistory` values before and after, `@Pii` / `@Encrypted` ones protected), `.record-trashed`, `.record-recovered`, `.record-removed`, who, when and system changes | entity | base/history.test [23.1], [23.2]; base/outbox.test [6.1] | none | todo |
+| Explicit reads across isolations: `repo.across()`, permission `<entity FQN>:across`, logged | entity | base/across.test [24.1], [24.2] | none | todo |
 | A trash component (planned) | entity | – | none | todo |
 
 ### 50.6 cache
