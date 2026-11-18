@@ -54,6 +54,7 @@ each feature.
 | | 40.4 mqtt-devices | MQTT, the broker in process, devices |
 | | 40.5 cqrs-commands | commands over a queue or HTTP |
 | | 40.6 scheduler | jobs across pods, remote control |
+| | 40.7 saga | a process over several services with compensations |
 | 50-data | 50.1 sql | the SQL drivers, knex, Kysely |
 | | 50.2 orm-adapters | Prisma, TypeORM, Mongoose, MikroORM, Drizzle, Sequelize |
 | | 50.3 newsql | CockroachDB, YugabyteDB, TiDB, Spanner |
@@ -449,6 +450,12 @@ each feature.
 | Pausing, switching off and stopping jobs from outside | scheduler | base/commands.test [9.2], [9.4] | none | todo |
 | Remote control over HTTP, never open, with a live feed | scheduler | http/http-plug.test [2.1]-[2.6] | none | todo |
 | Testing a job without waiting for its time | scheduler | base/scheduler.test [1.8.4] | none | todo |
+
+### 40.7 saga
+
+| Feature | Repo | Tests | Needs | Status |
+| --- | --- | --- | --- | --- |
+| Placing an order over stock, payment and shipping: a saga | saga | base/saga.test [2.1]-[2.5] | none | todo |
 
 ## 50-data
 
