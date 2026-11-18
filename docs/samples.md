@@ -114,7 +114,8 @@ each feature.
 | Formats instead of the built-ins `text` and `integer` | common | core/format.test [52.1]-[52.3] | none | todo |
 | Type expressions checked at every level | common | core/types.test [5.1]-[5.4] | none | todo |
 | Enums and literals known by name | common | core/types.test [5.5] | none | todo |
-| Interfaces and type aliases as DTOs | common | core/infer.test [53.5], [53.8], [53.11] | none | todo |
+| Interfaces and type aliases as DTOs | common | core/infer.test [53.5], [53.8], [53.11], [53.12] | none | todo |
+| Unions picked by a field or a key | common | core/variants.test [54.1]-[54.8] | none | todo |
 | Rules written on the type: format types and tags | common | core/infer.test [53.1], [53.2] | none | todo |
 | Rules written as TypeScript types | rule | types/types.test [3.1]-[3.4] | none | todo |
 | Input that cannot hurt the service: unknown fields and size limits | common | core/infer.test [53.7]; core/types.test [5.8] | none | todo |
@@ -144,6 +145,7 @@ each feature.
 | Feature | Repo | Tests | Needs | Status |
 | --- | --- | --- | --- | --- |
 | Developer errors that guide | common | core/developer-guide.test [40.1] | none | todo |
+| Problems only a developer can fix, in `.TODO.md` | common | core/developer-todos.test [58.1] | none | todo |
 | Developer warnings that can be silenced on purpose (planned) | common | core/developer-warning.test [45.1] | none | todo |
 | One error body, filters, and RFC 9457 when asked | server | base/error-filters.test [3.1]-[3.3] | none | todo |
 | Deciding what an error becomes | util | enveloper/enveloper.test [1.1]-[1.5] | none | todo |
@@ -810,13 +812,14 @@ each feature.
 | --- | --- | --- | --- | --- |
 | `leyyo generate`: working definitions, texts and tests | cli | base/generate.test [4.1] | none | todo |
 | Handlers of every transport generated | cli | base/generate.test [4.1]; manifest/transport.test [7.1] | none | todo |
-| `leyyo fill` | cli | manifest/fill.test [9.1]-[9.3] | none | todo |
+| `leyyo fill` | cli | manifest/fill.test [9.1]-[9.3], [9.1.16] | none | todo |
+| Rules said twice: warnings of `leyyo gen` and `leyyo fill` | cli | manifest/gen.test [14.3.11] | none | todo |
 | `leyyo gen`: type records in `types.json` | cli | manifest/gen.test [14.1]-[14.5] | none | todo |
 | `leyyo codemod formats` | cli | manifest/codemod.test [15.1] | none | todo |
 | Suites every package and every driver passes | test | base/data-source-core.test; guard-chain.test | none | todo |
 | Fake servers and temp folders that clean up after themselves | test | base/helpers.test [8.1]-[8.5] | none | todo |
 | One reset for every package | test | common core/test-resets.test [37.1] | none | todo |
-| Assets next to a bundle (planned) | cli | – | none | todo |
+| Assets next to a bundle | cli | build/deps.test [3.3] | none | todo |
 
 ### 80.3 cluster-release
 
