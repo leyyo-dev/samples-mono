@@ -812,6 +812,7 @@ each feature.
 | `leyyo doctor` | cli | base/doctor.test [7.1] | none | todo |
 | The static manifest and `leyyo list` | cli | manifest/manifest.test [1.1]-[1.3]; base/list.test [10.1] | none | todo |
 | `leyyo info` and `leyyo update` | cli | base/deps.test [6.1] | none | todo |
+| Starting a service with its database, cache and a trace dashboard in one command (`leyyo dev`) | cli | base/dev.test [16.1]-[16.4] | postgres, redis, aspire-dashboard | todo |
 | `leyyo run`: tasks of an application | cli | base/start-add.test [8.3], [8.1.4] (`migrate`, `seed`, `start --migrate`); runner/runner.test [1.1] | none | todo |
 | Commands the packages bring: `openapi`, `asyncapi`, `template` | cli | base/list.test [10.1.2]; doc base/doc.test [1.6] | none | todo |
 | Documents without starting the application | doc | base/doc.test [1.6] | none | todo |
