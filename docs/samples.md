@@ -24,6 +24,16 @@ each feature.
 - A feature that is only planned in its repository is marked `(planned)`; its sample comes after
   the feature.
 
+## The running example: a bicycle shop
+
+Every sample tells a part of one story: **Velo**, a bicycle shop chain with branches, a web shop,
+a workshop for repairs and a fleet of rental e-bikes, buying from a parts supplier. Its FQNs start
+with `velo.` and then the service, like Leyyo's own `leyyo.` (`velo.catalog.Bike`,
+`velo.orders.OutOfStockError`); no reverse domain, so no real domain is named. Each sample's
+**Scenario** says which part it shows; where a feature does not fit the shop, the scenario takes a
+neighbour (the rental fleet, the workshop, the supplier). The tiers grow the shop: one service at
+00.1, the whole chain at 90.1. A new sample gets its scenario in the same story.
+
 ## Tiers and samples
 
 | Tier | Sample | Shows |
@@ -83,6 +93,8 @@ each feature.
 
 ### 00.1 first-service
 
+**Scenario.** The bike shop's first service lists its bicycles: `GET /bikes` and `POST /bikes`. A bike has a model, a frame size and a price; the answer never shows the purchase price. A bike that does not exist answers `RecordNotFoundError`, and a test calls the route without starting a server. The product text helper runs on the memory LLM model in the tests.
+
 | Feature | Repo | Tests | Needs | Status |
 | --- | --- | --- | --- | --- |
 | `leyyo new` and `npm create leyyo` | cli | base/new.test [5.1]; create-leyyo [1.1] | none | todo |
@@ -101,6 +113,8 @@ each feature.
 
 ### 10.1 decorators
 
+**Scenario.** The catalog names its classes by FQN (`velo.catalog.Bike`, `velo.catalog.Wheelset`). One parametric base, `CatalogController(Bike)`, gives bikes, helmets and accessories the same routes. A route decorator put on a field by mistake stops the start with a guiding error.
+
 | Feature | Repo | Tests | Needs | Status |
 | --- | --- | --- | --- | --- |
 | Standard decorators, no `reflect-metadata` | common | core/registry.test [1.4], [1.5] | none | todo |
@@ -110,6 +124,8 @@ each feature.
 | One copy of each package per process | common | core/package-guard.test [24.1] | none | todo |
 
 ### 10.2 types-and-dtos
+
+**Scenario.** A bike is one of three: a road bike (gears), a mountain bike (suspension travel) or an e-bike (battery in Wh), picked by its `kind`. The frame size is a literal (`xs` to `xl`), the wheel size a format with limits, and an order answers `Page<OrderLineDto>`. The order request is a plain TypeScript interface. A stock update with unknown fields or 10,000 lines is refused before the handler runs.
 
 | Feature | Repo | Tests | Needs | Status |
 | --- | --- | --- | --- | --- |
@@ -125,6 +141,8 @@ each feature.
 | Checks compiled into one function (planned) | common | – | none | todo |
 
 ### 10.3 rules-and-pipes
+
+**Scenario.** The checkout's rules: the frame number is trimmed and upper-cased by a pipe, then checked by its pattern. The delivery date is at least tomorrow, and a basket holds at most 20 lines with no SKU twice. Either a pickup branch or a delivery address is given (a rule on the whole object). The largest discount is read from config, and the supplier's zod schema is reused as it is.
 
 | Feature | Repo | Tests | Needs | Status |
 | --- | --- | --- | --- | --- |
@@ -144,6 +162,8 @@ each feature.
 
 ### 10.4 errors
 
+**Scenario.** Selling the last bike twice is an `OutOfStockError({ sku, branch })` (409), and an expired reservation a `ReservationExpiredError`. The reseller marketplace asks for RFC 9457 bodies. A developer who forgot `leyyo gen` for the `Bike` record finds the problem in `.TODO.md`, and a deliberate exception is silenced with `@Suppress` and its reason.
+
 | Feature | Repo | Tests | Needs | Status |
 | --- | --- | --- | --- | --- |
 | Developer errors that guide | common | core/developer-guide.test [40.1] | none | todo |
@@ -153,6 +173,8 @@ each feature.
 | Deciding what an error becomes | util | enveloper/enveloper.test [1.1]-[1.5] | none | todo |
 
 ### 10.5 di-and-lifecycle
+
+**Scenario.** `OrderService` gets `StockService` and `PriceService` without tokens, and the call scope holds one customer's basket. The shop replaces the library's `PriceService` with its own Turkish VAT rules. `@Retryable` and `@Transactional` wrap the checkout. A deploy waits for running checkouts (draining), and a nightly stock recount runs as a task with the application's config.
 
 | Feature | Repo | Tests | Needs | Status |
 | --- | --- | --- | --- | --- |
@@ -169,6 +191,8 @@ each feature.
 
 ### 10.6 config
 
+**Scenario.** Branch opening hours and the VAT rate are typed config sections, and the payment provider's key is a secret. A company preset fixes the currency (`TRY`) for every service. The summer sale percentage is a setting changed while the service runs, and rolled back when the new value is wrong.
+
 | Feature | Repo | Tests | Needs | Status |
 | --- | --- | --- | --- | --- |
 | Company-wide config values in code: `config.preset` | common | core/config.test [13.5.1] | none | todo |
@@ -179,6 +203,8 @@ each feature.
 | Config changes while running, with rollback | app | config/config-changes.test [1.1], [1.2] | none | todo |
 
 ### 10.7 context-and-language
+
+**Scenario.** Customers write in Turkish, English and German; product names, errors and enum values answer in the caller's language on every transport. The texts start in the service's files, later come from the text server and change after a deploy. The rental site is a variation with its own wording, and its locale falls back to the shop's.
 
 | Feature | Repo | Tests | Needs | Status |
 | --- | --- | --- | --- | --- |
@@ -196,6 +222,8 @@ each feature.
 
 ### 10.8 logs
 
+**Scenario.** Order logs keep the customer's name, phone and address masked, also in errors and nested objects. During a payment incident the checkout logger goes to `debug` on every pod without a restart, and stack traces stay short enough to read.
+
 | Feature | Repo | Tests | Needs | Status |
 | --- | --- | --- | --- | --- |
 | Logs that mask personal data everywhere | common | core/log.test [14.1.3], [14.1.6] | none | todo |
@@ -205,6 +233,8 @@ each feature.
 | pino's speed without pino's logger | log | pino/pino.test [1.1] | none | todo |
 
 ### 10.9 utilities
+
+**Scenario.** Order numbers are masked, so a competitor cannot count the shop's sales. Product slugs read right in Turkish (`karbon-yol-bisikleti`). Delivery dates stay in UTC whatever the pod's time zone, and calls to the supplier's stock API retry with jitter behind a circuit breaker.
 
 | Feature | Repo | Tests | Needs | Status |
 | --- | --- | --- | --- | --- |
@@ -220,6 +250,8 @@ each feature.
 
 ### 10.10 templates
 
+**Scenario.** The order confirmation and the workshop's repair receipt are templates in the customer's language. Their data is the order DTO, checked when the code compiles. A template cannot run code or loop without end, and the shop's name, address and logo reach every template.
+
 | Feature | Repo | Tests | Needs | Status |
 | --- | --- | --- | --- | --- |
 | Templates that speak the caller's language | template | mustache/mustache.test [1.3], [1.4] | none | todo |
@@ -231,6 +263,8 @@ each feature.
 ## 20-http
 
 ### 20.1 server-providers
+
+**Scenario.** The web shop's API runs on Fastify, and the same application runs as a Lambda function for a campaign page. The product photos are static files, also on the function. A missing bike shows the shop's own error page by its name.
 
 | Feature | Repo | Tests | Needs | Status |
 | --- | --- | --- | --- | --- |
@@ -249,6 +283,8 @@ each feature.
 
 ### 20.2 contract-and-remote
 
+**Scenario.** The `orders` service calls `catalog` through its contract, `@Remote(CatalogApi)`. An `OutOfStockError` thrown in `catalog` comes back in `orders` as its class. The bike list pages and filters by brand, size and price, and version 2 of the API adds `weightKg` in the media type.
+
 | Feature | Repo | Tests | Needs | Status |
 | --- | --- | --- | --- | --- |
 | One HTTP contract for the server and the client | common | http/contract.test [1.1] | none | todo |
@@ -265,6 +301,8 @@ each feature.
 
 ### 20.3 http-client
 
+**Scenario.** The shop calls the supplier's stock API and the cargo company's tracking API. Each call has its time limit, retries only safe methods, and carries the call's correlation id. When the cargo API is down, its circuit opens and the order page stops waiting for it.
+
 | Feature | Repo | Tests | Needs | Status |
 | --- | --- | --- | --- | --- |
 | One HTTP client over six libraries | http | axios, fetch suites [1.1]; base/clients.test [6.1] | none | todo |
@@ -276,6 +314,8 @@ each feature.
 
 ### 20.4 streams-and-uploads
 
+**Scenario.** The accountant exports every order of the year as NDJSON, and a customer follows a repair's status over server-sent events. Product photos upload within size limits, invoices download as PDFs, and the redirect after payment never leads to another host.
+
 | Feature | Repo | Tests | Needs | Status |
 | --- | --- | --- | --- | --- |
 | Streams with back pressure: NDJSON and server-sent events | server | suite [1.1.10], [1.1.11]; base/http.test [1.17] | none | todo |
@@ -285,6 +325,8 @@ each feature.
 | An abort signal when the client goes away (planned) | server | suite [1.1.12] (part) | none | todo |
 
 ### 20.5 api-docs
+
+**Scenario.** A reseller marketplace builds its integration from the catalog's OpenAPI and the AsyncAPI of `orders.order-placed`. The error answers come from `@Throws`, the samples pass the rules, and the customer's phone number is marked as personal data in the schema.
 
 | Feature | Repo | Tests | Needs | Status |
 | --- | --- | --- | --- | --- |
@@ -301,6 +343,8 @@ each feature.
 
 ### 20.6 bulk
 
+**Scenario.** The mobile app loads its home screen in one call: featured bikes, the basket and the nearest branch's opening hours, through `POST /bulk` and the real routes.
+
 | Feature | Repo | Tests | Needs | Status |
 | --- | --- | --- | --- | --- |
 | Bulk requests through the real routes | app | bulk/bulk.test [1.1] | none | todo |
@@ -309,6 +353,8 @@ each feature.
 ## 30-realtime
 
 ### 30.1 websocket-chat
+
+**Scenario.** A customer chats with the mechanic about a repair. Each repair ticket is a room that works across pods. The connection closes when the customer's token expires, and a client sending too many messages is limited.
 
 | Feature | Repo | Tests | Needs | Status |
 | --- | --- | --- | --- | --- |
@@ -328,6 +374,8 @@ each feature.
 
 ### 30.2 grpc-service
 
+**Scenario.** The warehouse serves stock over gRPC to the branches' point-of-sale terminals, with a stream of stock changes and deadlines that reach the calls below. The branch's tablet app reads the same service over gRPC-Web.
+
 | Feature | Repo | Tests | Needs | Status |
 | --- | --- | --- | --- | --- |
 | gRPC handlers on the same model as HTTP | grpc | connect/connect.test [3.1.1], [3.1.4] | none | todo |
@@ -344,6 +392,8 @@ each feature.
 | A pool of typed clients, also by contract | grpc | connect/bound.test [14.1] | none | todo |
 
 ### 30.3 graphql-api
+
+**Scenario.** The web shop's front end asks in one GraphQL query for bikes with their sizes in stock and their reviews; the reviews load through batch fields. A subscription tells the customer when a sold-out bike is back in stock.
 
 | Feature | Repo | Tests | Needs | Status |
 | --- | --- | --- | --- | --- |
@@ -366,6 +416,8 @@ each feature.
 
 ### 40.1 broker-events
 
+**Scenario.** An `orders.order-placed` event reaches stock, invoicing and the email service. A failed invoice is tried again, then goes to the dead letter topic. A price change goes to a broadcast group, so every pod clears its price cache.
+
 | Feature | Repo | Tests | Needs | Status |
 | --- | --- | --- | --- | --- |
 | One API over six brokers | broker | base/memory.test [2.1]; kafka, rabbitmq suites [2.1] | kafka, rabbitmq | todo |
@@ -381,6 +433,8 @@ each feature.
 
 ### 40.2 job-queue
 
+**Scenario.** Jobs send order confirmations, build invoice PDFs and resize product photos. Every franchise branch is a tenant, so one busy branch never takes all the workers.
+
 | Feature | Repo | Tests | Needs | Status |
 | --- | --- | --- | --- | --- |
 | Job queues on PostgreSQL, Redis or SQS behind one API | queue | pgboss, bullmq, aws suites [2.1] | postgres, redis | todo |
@@ -395,6 +449,8 @@ each feature.
 
 ### 40.3 pubsub-signals
 
+**Scenario.** When a price changes, every pod clears its local price cache at once. The small branch setup runs it on PostgreSQL, without Redis.
+
 | Feature | Repo | Tests | Needs | Status |
 | --- | --- | --- | --- | --- |
 | Signals every pod must see, on Redis, NATS or PostgreSQL | pubsub | redis, nats, postgres suites [2.1] | redis | todo |
@@ -408,6 +464,8 @@ each feature.
 | A memory pub/sub and the shared suite for tests | pubsub | base/memory.test [2]; base/contract.test [11] | none | todo |
 
 ### 40.4 mqtt-devices
+
+**Scenario.** The rental e-bikes report their battery level and position over MQTT, and the docking stations lock and unlock them. Messages from bikes are never trusted, and a bike that was offline gets its commands when it comes back.
 
 | Feature | Repo | Tests | Needs | Status |
 | --- | --- | --- | --- | --- |
@@ -426,6 +484,8 @@ each feature.
 
 ### 40.5 cqrs-commands
 
+**Scenario.** Reserving a bike (`ReserveBike`) and cancelling a reservation are commands through a queue; `GetBikeAvailability` is a query over HTTP. A command without a handler stops the start.
+
 | Feature | Repo | Tests | Needs | Status |
 | --- | --- | --- | --- | --- |
 | Every command is validated, logged, counted, traced and run in a transaction | cqrs | base/cqrs.test [1.1], [1.4.1] | none | todo |
@@ -438,6 +498,8 @@ each feature.
 | Waiting for a queued command's result (planned) | cqrs | – | postgres | todo |
 
 ### 40.6 scheduler
+
+**Scenario.** Every night one pod syncs stock with the supplier, every morning customers get reminders of their service appointments, and every month the rental invoices are made. Staff run a job by hand with a payload, or pause it during the inventory count.
 
 | Feature | Repo | Tests | Needs | Status |
 | --- | --- | --- | --- | --- |
@@ -453,6 +515,8 @@ each feature.
 
 ### 40.7 saga
 
+**Scenario.** A customer buys a bike: the branch reserves it, the card is charged, the cargo is booked. When the cargo company refuses, the payment is refunded and the bike goes back on the shelf.
+
 | Feature | Repo | Tests | Needs | Status |
 | --- | --- | --- | --- | --- |
 | Placing an order over stock, payment and shipping: a saga | saga | base/saga.test [2.1]-[2.5] | none | todo |
@@ -460,6 +524,8 @@ each feature.
 ## 50-data
 
 ### 50.1 sql
+
+**Scenario.** Orders, customers and stock live in PostgreSQL. The checkout writes the order and lowers the stock in one transaction (`@Transactional`). A migration adds the frame number column, and a seed loads the demo catalog of 50 bikes.
 
 | Feature | Repo | Tests | Needs | Status |
 | --- | --- | --- | --- | --- |
@@ -475,6 +541,8 @@ each feature.
 
 ### 50.2 orm-adapters
 
+**Scenario.** A shop whose catalog already runs on Prisma moves to Leyyo without rewriting it. The same `@Field` class drives the TypeORM and Mongoose schemas, and both share the Leyyo driver's pool.
+
 | Feature | Repo | Tests | Needs | Status |
 | --- | --- | --- | --- | --- |
 | Keep your ORM when you move to Leyyo | orm | prisma/prisma.test [2.1]; base/pool.test [2.1] | none (sqlite) | todo |
@@ -486,6 +554,8 @@ each feature.
 
 ### 50.3 newsql
 
+**Scenario.** The chain opens shops in three countries and moves its orders to CockroachDB. During a flash sale, two customers take the last bike at the same moment; the conflict asks for a retry, and the paid one is never taken twice.
+
 | Feature | Repo | Tests | Needs | Status |
 | --- | --- | --- | --- | --- |
 | A distributed SQL database is just another SQL connection | newsql | cockroachdb [3.1], [3.3]; spanner [3.1] | cockroachdb | todo |
@@ -495,6 +565,8 @@ each feature.
 | Spanner's other dialect and features (planned) | newsql | – | spanner-emulator | todo |
 
 ### 50.4 document-stores
+
+**Scenario.** Product content (descriptions and specs that differ per model) lives in MongoDB or Couchbase, and the customers' reviews in Firestore. A search pattern a user types is checked before the store sees it.
 
 | Feature | Repo | Tests | Needs | Status |
 | --- | --- | --- | --- | --- |
@@ -511,6 +583,8 @@ each feature.
 | DynamoDB queries through indexes (planned) | document | – | dynamodb-local | todo |
 
 ### 50.5 entity-catalog
+
+**Scenario.** Bike, Brand, Branch, Customer and Order are entities. An order embeds the bike and the branch as portions, so a report needs no join, and the select boxes of the admin read pairs. A removed product goes to the trash and comes back, every franchise is an isolation, product names are translated, and every write leaves its event in the outbox.
 
 | Feature | Repo | Tests | Needs | Status |
 | --- | --- | --- | --- | --- |
@@ -546,6 +620,8 @@ each feature.
 
 ### 50.6 cache
 
+**Scenario.** Product pages and prices are cached with cache-aside; an unknown SKU is cached as "not found". `@Cacheable` keeps `priceOf(sku)` and `@CacheEvict` clears it on a price change. A cache that is down only makes pages slower, never wrong.
+
 | Feature | Repo | Tests | Needs | Status |
 | --- | --- | --- | --- | --- |
 | Every write has a TTL, every key the service's prefix | cache | base/pool.test [3.2], [3.4] | none | todo |
@@ -561,6 +637,8 @@ each feature.
 | Sessions behind a cache (planned) | caller | – | redis | todo |
 
 ### 50.7 bucket-files
+
+**Scenario.** Product photos, invoices and warranty documents are in object storage. An invoice link is signed and expires, and the branches share one bucket, each under its own prefix.
 
 | Feature | Repo | Tests | Needs | Status |
 | --- | --- | --- | --- | --- |
@@ -578,6 +656,8 @@ each feature.
 
 ### 50.8 search
 
+**Scenario.** A customer searches "red carbon road bike 54" with filters for size, price and brand; the search index is fed from the outbox, so a new bike is found as soon as it is saved.
+
 | Feature | Repo | Tests | Needs | Status |
 | --- | --- | --- | --- | --- |
 | Sixteen search engines, one API | search | base/base.test [3.1]-[3.5]; meili/meili.test [3.1] | none (meili) | todo |
@@ -592,6 +672,8 @@ each feature.
 | Health checks, metrics and hooks per engine | search | base/health.test [5.1]; base/metrics.test [7.1] | none | todo |
 
 ### 50.9 vectors-and-llm
+
+**Scenario.** A customer asks: "Which bike for a 1.70 m commuter with hills?" The assistant answers from the product specs and the workshop manual (vectors and RAG), and checks the stock through a tool whose arguments are validated.
 
 | Feature | Repo | Tests | Needs | Status |
 | --- | --- | --- | --- | --- |
@@ -612,6 +694,8 @@ each feature.
 | Driving the computer: `@leyyo/llm-computer` (planned) | llm | – | account | todo |
 
 ### 50.10 analytics
+
+**Scenario.** Sales per branch and month are reported from ClickHouse. The rental e-bikes' battery readings go to a time series database and are read in hourly buckets.
 
 | Feature | Repo | Tests | Needs | Status |
 | --- | --- | --- | --- | --- |
@@ -637,6 +721,8 @@ each feature.
 
 ### 50.11 graph
 
+**Scenario.** A graph says which parts fit which bikes: cassettes, chains and brakes by groupset and frame. It also answers "customers who bought this helmet also bought".
+
 | Feature | Repo | Tests | Needs | Status |
 | --- | --- | --- | --- | --- |
 | Seven graph databases, one setup and one lifecycle | graphdb | base/database.test [3.1]-[3.5]; neo4j [2] | neo4j | todo |
@@ -650,6 +736,8 @@ each feature.
 | Large answers as streams (planned) | graphdb | – | neo4j | todo |
 
 ### 50.12 wide-column
+
+**Scenario.** Every rental bike writes its ride log, one row per bike per day, to Cassandra or Bigtable. Reads go by key range and never scan without an end.
 
 | Feature | Repo | Tests | Needs | Status |
 | --- | --- | --- | --- | --- |
@@ -665,6 +753,8 @@ each feature.
 
 ### 50.13 legacy-integration
 
+**Scenario.** The supplier drops its price list on SFTP every night, the accountant's invoice system speaks SOAP, staff sign in through the company's LDAP, and the supplier's order confirmations arrive by email (IMAP).
+
 | Feature | Repo | Tests | Needs | Status |
 | --- | --- | --- | --- | --- |
 | Legacy systems as first-class connections | legacy | base/base.test [3.1]-[3.5] | none | todo |
@@ -679,6 +769,8 @@ each feature.
 ## 60-security
 
 ### 60.1 authentication
+
+**Scenario.** Customers sign in with tokens of the identity provider, the branches' point-of-sale terminals use API keys, the accountant's tool uses Basic, and the services call each other with client-credential tokens.
 
 | Feature | Repo | Tests | Needs | Status |
 | --- | --- | --- | --- | --- |
@@ -698,6 +790,8 @@ each feature.
 
 ### 60.2 authorization
 
+**Scenario.** A branch manager sees only the orders of their branch (record rules as query filters). A mechanic may change a repair ticket but never a price (field rules). A discount above 20% needs a manager (a policy).
+
 | Feature | Repo | Tests | Needs | Status |
 | --- | --- | --- | --- | --- |
 | Rules on any claim | security | base/claims.test [9.1], [9.2] | none | todo |
@@ -711,6 +805,8 @@ each feature.
 | Templates that cannot run code (security view) | template | mustache/mustache.test [1.12], [1.13] | none | todo |
 
 ### 60.3 caller
+
+**Scenario.** Mobile apps older than version 3.2 are refused, and the checkout is rate-limited per customer. The web shop uses signed cookies, sessions and CSRF tokens. The payment provider's webhook fails closed, and the country of the address picks the shipping options.
 
 | Feature | Repo | Tests | Needs | Status |
 | --- | --- | --- | --- | --- |
@@ -733,6 +829,8 @@ each feature.
 
 ### 60.4 data-protection
 
+**Scenario.** The IBANs kept for refunds and the customers' phone numbers are encrypted at rest; the session cookie is protected too. The keys rotate every month, and old values stay readable.
+
 | Feature | Repo | Tests | Needs | Status |
 | --- | --- | --- | --- | --- |
 | Keeping a session cookie and a customer's IBAN unreadable, with keys that rotate | protect | base/protect.test [1.2]-[1.5]; entity/entity-key-store.test [2.1] | none | todo |
@@ -742,6 +840,8 @@ each feature.
 ## 70-ops
 
 ### 70.1 kubernetes-ready
+
+**Scenario.** The shop's services run on Kubernetes. A deploy during a sale fails readiness first and drains the running checkouts. Readiness reports the payment connection, and one order is traced across catalog, orders and payment.
 
 | Feature | Repo | Tests | Needs | Status |
 | --- | --- | --- | --- | --- |
@@ -764,6 +864,8 @@ each feature.
 | Cost, metrics and health per connection (LLM) | llm | base/metrics.test [7.1] | none | todo |
 
 ### 70.2 hub-and-hooks
+
+**Scenario.** The operations team sees every service, pod and connection in one place. During the mail provider's outage they pause the email workers, they close the checkout routes for maintenance, and they raise the payment service's log level, all signed and audited.
 
 | Feature | Repo | Tests | Needs | Status |
 | --- | --- | --- | --- | --- |
@@ -805,6 +907,8 @@ each feature.
 
 ### 80.1 cli-tour
 
+**Scenario.** A new developer joins the bike shop's team. `leyyo dev` starts PostgreSQL, Redis and the trace dashboard, `leyyo doctor` points out what is wrong, and `leyyo migrate` and `leyyo seed` load the demo catalog.
+
 | Feature | Repo | Tests | Needs | Status |
 | --- | --- | --- | --- | --- |
 | `leyyo doctor` | cli | base/doctor.test [7.1] | none | todo |
@@ -825,6 +929,8 @@ each feature.
 
 ### 80.2 codegen
 
+**Scenario.** `leyyo generate` makes the `Accessory` entity with its routes, texts and tests. Factories build 100 demo bikes for the tests, `leyyo fill` writes the types of the fields, and `leyyo gen` writes the type records.
+
 | Feature | Repo | Tests | Needs | Status |
 | --- | --- | --- | --- | --- |
 | `leyyo generate`: working definitions, texts and tests | cli | base/generate.test [4.1] | none | todo |
@@ -841,6 +947,8 @@ each feature.
 
 ### 80.3 cluster-release
 
+**Scenario.** The shop's repositories (catalog, orders, workshop, rental) are one cluster: a change in the shared types is published, and every repository that uses it follows in order.
+
 | Feature | Repo | Tests | Needs | Status |
 | --- | --- | --- | --- | --- |
 | Many monorepos as one cluster: `cluster.yaml` and `leyyo-all` | cli | base/cluster.test [1.1], [1.2], [1.4] | none | todo |
@@ -851,6 +959,8 @@ each feature.
 ## 90-showcase
 
 ### 90.1 commerce-platform
+
+**Scenario.** The whole chain together: catalog, orders, workshop, rental, search, reports, events and the hub. A customer buys a bike online, picks it up at a branch, and books its first free service in the workshop.
 
 Several services built on every tier: a catalog, orders, search, reports, events and a hub. It
 replaces the `orders` example of leyyo/playbook-mono as the place where the areas meet.
