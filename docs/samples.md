@@ -61,7 +61,7 @@ suppliers, branches and logos, and seeded factories over them. Everything of Vel
 | | 20.6 bulk | `POST /bulk` |
 | 30-realtime | 30.1 websocket-chat | ws and Socket.IO, auth, rooms across pods |
 | | 30.2 grpc-service | proto-first and code-first, gRPC-Web, streams |
-| | 30.3 graphql-api | resolvers, batch fields, limits, subscriptions |
+| | 30.3 graphql-api | resolvers, batch fields, limits, subscriptions, scalars, federation |
 | 40-messaging | 40.1 broker-events | brokers, retries, DLQ, broadcast groups |
 | | 40.2 job-queue | queues, pg-boss features, tenants |
 | | 40.3 pubsub-signals | pub/sub on Redis, NATS, PostgreSQL |
@@ -129,11 +129,12 @@ suppliers, branches and logos, and seeded factories over them. Everything of Vel
 
 ### 10.2 types-and-dtos
 
-**Scenario.** A bike is one of three: a road bike (gears), a mountain bike (suspension travel) or an e-bike (battery in Wh), picked by its `kind`. The frame size is a literal (`xs` to `xl`), the wheel size a format with limits, and an order answers `Page<OrderLineDto>`. The order request is a plain TypeScript interface. A stock update with unknown fields or 10,000 lines is refused before the handler runs.
+**Scenario.** A bike is one of three: a road bike (gears), a mountain bike (suspension travel) or an e-bike (battery in Wh), picked by its `kind`. The frame size is a literal (`xs` to `xl`), the wheel size a format with limits, a rental's return time a format of primitive `date` and a branch's ledger number a `bigint` sent as text, and an order answers `Page<OrderLineDto>`. The order request is a plain TypeScript interface. A stock update with unknown fields or 10,000 lines is refused before the handler runs.
 
 | Feature | Repo | Tests | Needs | Status |
 | --- | --- | --- | --- | --- |
 | Formats instead of the built-ins `text` and `integer` | common | core/format.test [52.1]-[52.3] | none | todo |
+| A format says what its values are: the primitive and the wire form | common | core/format.test [52.4]; http client.test [1.2.7] | none | todo |
 | Type expressions checked at every level | common | core/types.test [5.1]-[5.4] | none | todo |
 | Enums and literals known by name | common | core/types.test [5.5] | none | todo |
 | Interfaces and type aliases as DTOs | common | core/infer.test [53.5], [53.8], [53.11], [53.12] | none | todo |
@@ -397,7 +398,7 @@ suppliers, branches and logos, and seeded factories over them. Everything of Vel
 
 ### 30.3 graphql-api
 
-**Scenario.** The web shop's front end asks in one GraphQL query for bikes with their sizes in stock and their reviews; the reviews load through batch fields. A subscription tells the customer when a sold-out bike is back in stock.
+**Scenario.** The web shop's front end asks in one GraphQL query for bikes with their sizes in stock and their reviews; the reviews load through batch fields. A subscription tells the customer when a sold-out bike is back in stock. A rental e-bike's battery level is an `Int`, its odometer a `Float`, the branch ledger a `Long` and the staff address an `Email` scalar. The catalog, the rental fleet and the people service join one federated graph as subgraphs; the fleet prices a catalog bike by its weight.
 
 | Feature | Repo | Tests | Needs | Status |
 | --- | --- | --- | --- | --- |
@@ -413,7 +414,9 @@ suppliers, branches and logos, and seeded factories over them. Everything of Vel
 | GraphQL over HTTP on any server provider | graphql | http/graphql-http.test [2.1], [2.7] | none | todo |
 | `@defer` and `@stream` | graphql | http/graphql-http.test [2.5.1]; ws/graphql-ws.test [2.2.1] | none | todo |
 | Subscriptions on the HTTP port, with credentials and limits | graphql | ws/graphql-ws.test [2.1], [2.3], [2.6] | none | todo |
-| The SDL as a file (planned) | graphql | – | none | todo |
+| The SDL as a file (`leyyo-build schema`) | graphql | cli build/schema.test [18.1.1] | none | todo |
+| Scalars from formats: `Int` only where it fits | graphql | base/schema-builder.test [5.8]; base/graphql-engine.test [6.12] | none | todo |
+| A subgraph of Apollo Federation 2 | graphql | federation/federation.test [2.1], [2.2]; federation-compose/compose.test [1.1] | none (composition in process; a router to show it live) | todo |
 | An Angular GraphQL client with the enum translation (planned) | graphql | – | none | todo |
 
 ## 40-messaging
