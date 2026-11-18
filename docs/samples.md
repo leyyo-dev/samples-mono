@@ -161,7 +161,7 @@ each feature.
 | Time limits on every call | common | core/handler.test [10.3.4], [10.3.5] | none | todo |
 | Tasks that run with the application's config | common | core/tasks.test [47.1] | none | todo |
 | Wrapping any method of a service in order | common | core/method-interceptor.test [57.1] | none | todo |
-| Retries, breakers, transactions and caching on methods (planned) | common | – | redis | todo |
+| Caching on methods: `@Cacheable` (planned) | common | – | redis | todo |
 | Connections by DI token (planned) | mqtt | – | none | todo |
 
 ### 10.6 config
@@ -207,6 +207,7 @@ each feature.
 | --- | --- | --- | --- | --- |
 | Masked ids: sequence numbers that cannot be counted | util | cloak/cloak.test [1.2], [1.4] | none | todo |
 | One retry for the whole platform | util | retry/retry.test [1.1]-[1.5] | none | todo |
+| Retries and circuit breakers on service methods: `@Retryable`, `@CircuitBreaker` | util | retry/retry.test [1.6]; circuit/circuit.test [1.1], [1.2] | none | todo |
 | Dates in UTC, whatever the process's time zone | util | date/date.test [1.2], [1.6] | none | todo |
 | Utility types for the backend and the front end | util | types/types.test [1.1]-[1.5] | none | todo |
 | Items compared by their key | util | collection/collection.test [1.1], [1.5] | none | todo |
@@ -267,6 +268,7 @@ each feature.
 | The same time and size limits with every library | http | suite [1.7]; base/client.test [1.7], [1.8] | none | todo |
 | The call's context on every outgoing request | http | base/client.test [1.3], [1.4.2] | none | todo |
 | Retries that are safe by default | http | base/client.test [1.6] | none | todo |
+| A circuit breaker on a client or a `@Remote` | http | base/client.test [1.6.9] | none | todo |
 | Request hooks as middleware (planned) | http | – | none | todo |
 
 ### 20.4 streams-and-uploads
@@ -457,6 +459,7 @@ each feature.
 | Statements in the database's own dialect, the client for the rest | sql | base/database.test [3.4], [3.8] | postgres | todo |
 | Timeouts that stop waiting forever, and stop the server too | sql | postgres [3.2], [6.3]; mysql [6.1] | postgres | todo |
 | knex and Kysely on the same connection | sql | knex/knex.test [2.1], [2.6]; kysely [2.1] | none (sqlite) | todo |
+| Transactions on service methods: `@Transactional` | sql | sqlite/sqlite.test [3.1.6], [3.4] | none (sqlite) | todo |
 | A shared suite every driver passes | sql | sqlite/sqlite.test [2] | none | todo |
 | Health, metrics and lifecycle hooks of every connection | sql | base/health.test [5.1]; base/metrics.test [6.1] | none | todo |
 
