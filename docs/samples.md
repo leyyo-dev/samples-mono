@@ -71,6 +71,7 @@ each feature.
 | 60-security | 60.1 authentication | schemes, JWT, API keys, Basic |
 | | 60.2 authorization | permissions, policies, record and field access |
 | | 60.3 caller | IP, geo, app version, origin, cookies, sessions, CSRF, limits |
+| | 60.4 data-protection | protectors by purpose, a key ring that rotates, encrypted cookies and fields |
 | 70-ops | 70.1 kubernetes-ready | infra routes, drain, readiness, metrics, traces |
 | | 70.2 hub-and-hooks | the hook server, hub areas, remote control |
 | 80-tooling | 80.1 cli-tour | the commands of `leyyo` |
@@ -731,6 +732,14 @@ each feature.
 | A webhook that fails closed | i18n | webhook/webhook.test [1.2] | none | todo |
 | Renewing the CSRF token after a sign-in on its own (planned) | caller | csrf/csrf.test [1.1.5] (explicit call) | none | todo |
 | Time limits on session and limit stores (planned) | caller | – | redis | todo |
+
+### 60.4 data-protection
+
+| Feature | Repo | Tests | Needs | Status |
+| --- | --- | --- | --- | --- |
+| Keeping a session cookie and a customer's IBAN unreadable, with keys that rotate | protect | base/protect.test [1.2]-[1.5]; entity/entity-key-store.test [2.1] | none | todo |
+| Cookies and CSRF tokens on a key ring that rotates | caller | cookie/cookie.test [1.4]; csrf/csrf.test [1.3] | none | todo |
+| Encrypted fields with keys that rotate | entity | base/encrypted.test [22.1] | none | todo |
 
 ## 70-ops
 
