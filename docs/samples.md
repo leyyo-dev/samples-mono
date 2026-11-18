@@ -989,7 +989,7 @@ replaces the `orders` example of leyyo/playbook-mono as the place where the area
 | The same authentication on every transport | security | jwt/auth.test [1.4.8]-[1.4.10] | none | todo |
 | One schema per service, no federation | graphql | http/graphql-http.test [2.1.1], [2.1.7] | none | todo |
 | Operating schedulers of every service from one panel | playbook | hook/scheduler.test [7.1]-[7.3] | none | todo |
-| The orders example shows DI and the test kit (planned) | playbook | orders/app.test [1.1]-[1.3] | none | todo |
+| The orders example shows DI and the test kit | playbook | orders/app.test [1.1]-[1.3]; orders/fake-store.test [4.1] | none | todo |
 
 ## Not shown by a sample
 
