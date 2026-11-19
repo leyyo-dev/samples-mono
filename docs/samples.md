@@ -288,7 +288,7 @@ suppliers, branches and logos, and seeded factories over them. Everything of Vel
 
 ### 20.2 contract-and-remote
 
-**Scenario.** The `orders` service calls `catalog` through its contract, `@Remote(CatalogApi)`. An `OutOfStockError` thrown in `catalog` comes back in `orders` as its class. The bike list pages and filters by brand, size and price, and version 2 of the API adds `weightKg` in the media type.
+**Scenario.** The `orders` service calls `catalog` through its contract, `@Remote(CatalogApi)`; `catalog` is written down once as `velo.catalog.CatalogService` (`@RemoteService`: its address, token, time limit and circuit), which the remote and a plain client of the same service share. An `OutOfStockError` thrown in `catalog` comes back in `orders` as its class. The bike list pages and filters by brand, size and price, and version 2 of the API adds `weightKg` in the media type.
 
 | Feature | Repo | Tests | Needs | Status |
 | --- | --- | --- | --- | --- |
@@ -300,6 +300,7 @@ suppliers, branches and logos, and seeded factories over them. Everything of Vel
 | Errors revived across services by class | common | core/error-def.test [3.3], [3.7] | none | todo |
 | Errors from another service come back as their classes | http | suite [1.3]; base/client.test [1.9.1] | none | todo |
 | Calling a service through its contract: `@Remote` | http | base/remote.test [2.1], [2.2], [2.4] | none | todo |
+| Each called service defined once: `@RemoteService` | http | base/remote.test [2.5]; util remote/remote.test [1.1] | none | todo |
 | Event streams that reconnect, typed | http | base/remote.test [2.3] | none | todo |
 | The HTTP contract tested from both ends, in memory | test | base/integration.test [3.1] | none | todo |
 | Precognition: validate without running the handler (planned) | rule | – | none | todo |
@@ -790,6 +791,7 @@ suppliers, branches and logos, and seeded factories over them. Everything of Vel
 | Token checks of modern OAuth | security | base/token.test [10.1], [10.2] | none | todo |
 | Basic and API keys for tools and partners | security | basic/auth.test [1.1]; api-key/auth.test [1.1] | none | todo |
 | Service-to-service tokens: `oidcClientCredentials` | http | base/hooks.test [4.2] | keycloak | todo |
+| Calls on behalf of the user: `oidcTokenExchange` | http | base/hooks.test [4.4] | keycloak | todo |
 | No redirects, no credentials in the address, no token to another host | http | base/client.test [1.1.4], [1.5] | none | todo |
 | Signed requests and raw answers (planned) | http | – | none | todo |
 | A `security` provider area (planned) | security | – | none | todo |
