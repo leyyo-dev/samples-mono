@@ -751,19 +751,21 @@ suppliers, branches and logos, and seeded factories over them. Everything of Vel
 
 ### 50.12 wide-column
 
-**Scenario.** Every rental bike writes its ride log, one row per bike per day, to Cassandra or Bigtable. Reads go by key range and never scan without an end.
+**Scenario.** Every rental bike writes its ride log, one row per bike per day, to Cassandra or Bigtable. Reads go by key range and never scan without an end. The ride log's tables and indexes ship as migrations, and the nightly battery report runs in one pod under a `putIf` lock.
 
-| Feature                                                       | Repo       | Tests                               | Needs            | Status |
-| ------------------------------------------------------------- | ---------- | ----------------------------------- | ---------------- | ------ |
-| One row model for Cassandra, Bigtable, HBase and Azure Tables | widecolumn | base/base.test [3.4]; cassandra [2] | none (cassandra) | todo   |
-| HBase without a Node.js client                                | widecolumn | hbase/hbase.test [3.7], [4.1]       | hbase            | todo   |
-| A scan that is refused where the keys have no order           | widecolumn | base/base.test [3.6]                | cassandra        | todo   |
-| One set of errors for every wide-column database              | widecolumn | base/base.test [3.7]                | none             | todo   |
-| A memory database and a suite every driver passes             | widecolumn | base/memory.test [6.1], [7]         | none             | todo   |
-| Reads that never run without an end                           | widecolumn | base/base.test [3.10], [3.12]       | none             | todo   |
-| Named connections in the lifecycle                            | widecolumn | base/base.test [3.1]-[3.3]          | none             | todo   |
-| Versions, TTL and conditional writes (planned)                | widecolumn | –                                   | cassandra        | todo   |
-| Many rows at once (planned)                                   | widecolumn | –                                   | cassandra        | todo   |
+| Feature                                                       | Repo       | Tests                                   | Needs                    | Status |
+| ------------------------------------------------------------- | ---------- | --------------------------------------- | ------------------------ | ------ |
+| One row model for Cassandra, Bigtable, HBase and Azure Tables | widecolumn | base/base.test [3.4]; cassandra [2]     | none (cassandra)         | todo   |
+| HBase without a Node.js client                                | widecolumn | hbase/hbase.test [3.7], [4.1]           | hbase                    | todo   |
+| A scan that is refused where the keys have no order           | widecolumn | base/base.test [3.6]                    | cassandra                | todo   |
+| One set of errors for every wide-column database              | widecolumn | base/base.test [3.7]                    | none                     | todo   |
+| A memory database and a suite every driver passes             | widecolumn | base/memory.test [6.1], [7]             | none                     | todo   |
+| Reads that never run without an end                           | widecolumn | base/base.test [3.10], [3.12]           | none                     | todo   |
+| Locks across processes: `putIf` and `deleteIf`                | widecolumn | base/memory.test [7.8]; cassandra [2.8] | none (memory); cassandra | todo   |
+| Migrations and seeds of a wide column database                | widecolumn | migrate/migrate.test [1.1], [1.3]       | none (memory); cassandra | todo   |
+| Named connections in the lifecycle                            | widecolumn | base/base.test [3.1]-[3.3]              | none                     | todo   |
+| Versions, TTL and conditional writes (planned)                | widecolumn | –                                       | cassandra                | todo   |
+| Many rows at once (planned)                                   | widecolumn | –                                       | cassandra                | todo   |
 
 ### 50.13 legacy-integration
 
