@@ -538,17 +538,18 @@ suppliers, branches and logos, and seeded factories over them. Everything of Vel
 
 **Scenario.** Orders, customers and stock live in PostgreSQL. The checkout writes the order and lowers the stock in one transaction (`@Transactional`). A migration adds the frame number column, and a seed loads the demo catalog of 50 bikes.
 
-| Feature                                                           | Repo | Tests                                                           | Needs                                | Status |
-| ----------------------------------------------------------------- | ---- | --------------------------------------------------------------- | ------------------------------------ | ------ |
-| One error class set for five databases                            | sql  | postgres, mysql [3.1]; suite [n.2]                              | none (sqlite)                        | todo   |
-| Named connections with one setup for every database               | sql  | base/database.test [3.1]-[3.5]                                  | none (sqlite)                        | todo   |
-| Statements in the database's own dialect, the client for the rest | sql  | base/database.test [3.4], [3.8]                                 | postgres                             | todo   |
-| Timeouts that stop waiting forever, and stop the server too       | sql  | postgres [3.2], [6.3]; mysql [6.1]                              | postgres                             | todo   |
-| knex and Kysely on the same connection                            | sql  | knex/knex.test [2.1], [2.6]; kysely [2.1]                       | none (sqlite)                        | todo   |
-| Transactions on service methods: `@Transactional`                 | sql  | sqlite/sqlite.test [3.1.6], [3.4]                               | none (sqlite)                        | todo   |
-| Migrations and seeds: `@leyyo/sql-migrate`                        | sql  | migrate/migrate.test [2.1]-[2.5]; migrate/postgres.test [3.1.1] | none (sqlite); postgres for the lock | todo   |
-| A shared suite every driver passes                                | sql  | sqlite/sqlite.test [2]                                          | none                                 | todo   |
-| Health, metrics and lifecycle hooks of every connection           | sql  | base/health.test [5.1]; base/metrics.test [6.1]                 | none                                 | todo   |
+| Feature                                                           | Repo    | Tests                                                              | Needs                                | Status |
+| ----------------------------------------------------------------- | ------- | ------------------------------------------------------------------ | ------------------------------------ | ------ |
+| One error class set for five databases                            | sql     | postgres, mysql [3.1]; suite [n.2]                                 | none (sqlite)                        | todo   |
+| Named connections with one setup for every database               | sql     | base/database.test [3.1]-[3.5]                                     | none (sqlite)                        | todo   |
+| Statements in the database's own dialect, the client for the rest | sql     | base/database.test [3.4], [3.8]                                    | postgres                             | todo   |
+| Timeouts that stop waiting forever, and stop the server too       | sql     | postgres [3.2], [6.3]; mysql [6.1]                                 | postgres                             | todo   |
+| knex and Kysely on the same connection                            | sql     | knex/knex.test [2.1], [2.6]; kysely [2.1]                          | none (sqlite)                        | todo   |
+| Transactions on service methods: `@Transactional`                 | sql     | sqlite/sqlite.test [3.1.6], [3.4]                                  | none (sqlite)                        | todo   |
+| Migrations and seeds: `@leyyo/sql-migrate`                        | sql     | migrate/migrate.test [2.1]-[2.5]; migrate/postgres.test [3.1.1]    | none (sqlite); postgres for the lock | todo   |
+| One migration engine for every data source: `@leyyo/migrate`      | migrate | base/migrate.test [1.1]-[1.4]; document migrate/migrate.test [1.1] | none (memory stores)                 | todo   |
+| A shared suite every driver passes                                | sql     | sqlite/sqlite.test [2]                                             | none                                 | todo   |
+| Health, metrics and lifecycle hooks of every connection           | sql     | base/health.test [5.1]; base/metrics.test [6.1]                    | none                                 | todo   |
 
 ### 50.2 orm-adapters
 
@@ -577,21 +578,22 @@ suppliers, branches and logos, and seeded factories over them. Everything of Vel
 
 ### 50.4 document-stores
 
-**Scenario.** Product content (descriptions and specs that differ per model) lives in MongoDB or Couchbase, and the customers' reviews in Firestore. A search pattern a user types is checked before the store sees it.
+**Scenario.** Product content (descriptions and specs that differ per model) lives in MongoDB or Couchbase, and the customers' reviews in Firestore. A search pattern a user types is checked before the store sees it. The indexes of the product content come with the code, as migrations of the store (`leyyo migrate document --mongodb`).
 
-| Feature                                                   | Repo     | Tests                                                  | Needs                   | Status |
-| --------------------------------------------------------- | -------- | ------------------------------------------------------ | ----------------------- | ------ |
-| Five document stores behind one API                       | document | base/memory.test [2.1]-[2.4]; couchbase, mongodb [2]   | none (couchbase, mongo) | todo   |
-| One query AST, run natively, the rest over a bounded scan | document | base/narrow.test [7.5]                                 | none                    | todo   |
-| Transactions on stores without interactive transactions   | document | base/buffered.test [8.1]                               | none                    | todo   |
-| Cosmos DB: one container, transactions inside a partition | document | cosmos/cosmos.test [2.6]; cosmos/sql.test [4.1]        | cosmos-emulator         | todo   |
-| Busy is not down: one set of error classes                | document | base/errors.test [14.1]                                | none                    | todo   |
-| Timeouts that stop the server side too                    | document | mongodb/limits.test [7.1]; dynamodb/timeout.test [5.1] | mongo                   | todo   |
-| Regular expressions from users, checked                   | document | base/pattern.test [12.1]                               | none                    | todo   |
-| Unique and list indexes where the store has them          | document | couchbase [2.6]; mongodb/setup.test [3.1]              | mongo                   | todo   |
-| A memory store and a shared suite for every driver        | document | base/memory.test [2]                                   | none                    | todo   |
-| Health, metrics and optional stores                       | document | base/metrics.test [9.1]; base/hooks.test [10.1]        | none                    | todo   |
-| DynamoDB queries through indexes (planned)                | document | –                                                      | dynamodb-local          | todo   |
+| Feature                                                             | Repo     | Tests                                                  | Needs                   | Status |
+| ------------------------------------------------------------------- | -------- | ------------------------------------------------------ | ----------------------- | ------ |
+| Five document stores behind one API                                 | document | base/memory.test [2.1]-[2.4]; couchbase, mongodb [2]   | none (couchbase, mongo) | todo   |
+| One query AST, run natively, the rest over a bounded scan           | document | base/narrow.test [7.5]                                 | none                    | todo   |
+| Transactions on stores without interactive transactions             | document | base/buffered.test [8.1]                               | none                    | todo   |
+| Cosmos DB: one container, transactions inside a partition           | document | cosmos/cosmos.test [2.6]; cosmos/sql.test [4.1]        | cosmos-emulator         | todo   |
+| Busy is not down: one set of error classes                          | document | base/errors.test [14.1]                                | none                    | todo   |
+| Timeouts that stop the server side too                              | document | mongodb/limits.test [7.1]; dynamodb/timeout.test [5.1] | mongo                   | todo   |
+| Regular expressions from users, checked                             | document | base/pattern.test [12.1]                               | none                    | todo   |
+| Migrations and seeds of a document store: `@leyyo/document-migrate` | document | migrate/migrate.test [1.1]                             | none (memory)           | todo   |
+| Unique and list indexes where the store has them                    | document | couchbase [2.6]; mongodb/setup.test [3.1]              | mongo                   | todo   |
+| A memory store and a shared suite for every driver                  | document | base/memory.test [2]                                   | none                    | todo   |
+| Health, metrics and optional stores                                 | document | base/metrics.test [9.1]; base/hooks.test [10.1]        | none                    | todo   |
+| DynamoDB queries through indexes (planned)                          | document | –                                                      | dynamodb-local          | todo   |
 
 ### 50.5 entity-catalog
 
