@@ -398,7 +398,7 @@ suppliers, branches and logos, and seeded factories over them. Everything of Vel
 
 ### 30.3 graphql-api
 
-**Scenario.** The web shop's front end asks in one GraphQL query for bikes with their sizes in stock and their reviews; the reviews load through batch fields. A subscription tells the customer when a sold-out bike is back in stock. A rental e-bike's battery level is an `Int`, its odometer a `Float`, the branch ledger a `Long` and the staff address an `Email` scalar. The catalog, the rental fleet and the people service join one federated graph as subgraphs; the fleet prices a catalog bike by its weight.
+**Scenario.** The web shop's front end asks in one GraphQL query for bikes with their sizes in stock and their reviews; the reviews load through batch fields. A subscription tells the customer when a sold-out bike is back in stock. A rental e-bike's battery level is an `Int`, its odometer a `Float`, the branch ledger a `Long` and the staff address an `Email` scalar. The catalog, the rental fleet and the people service join one federated graph as subgraphs; the fleet prices a catalog bike by its weight, and both the catalog (`brandPair`) and the fleet (`rentalBike.brand`) answer a brand's pair.
 
 | Feature | Repo | Tests | Needs | Status |
 | --- | --- | --- | --- | --- |
@@ -417,6 +417,8 @@ suppliers, branches and logos, and seeded factories over them. Everything of Vel
 | The SDL as a file (`leyyo-build schema`) | graphql | cli build/schema.test [18.1.1] | none | todo |
 | Scalars from formats: `Int` only where it fits | graphql | base/schema-builder.test [5.8]; base/graphql-engine.test [6.12] | none | todo |
 | A subgraph of Apollo Federation 2 | graphql | federation/federation.test [2.1], [2.2]; federation-compose/compose.test [1.1] | none (composition in process; a router to show it live) | todo |
+| A shared shape as a GraphQL interface | graphql | base/schema-builder.test [5.9] | none | todo |
+| Value types shared by subgraphs: pairs and paging `@shareable` on their own | graphql | base/schema-builder.test [5.10]; federation/federation.test [2.3]; federation-compose/compose.test [1.2] | none (composition in process) | todo |
 | An Angular GraphQL client with the enum translation (planned) | graphql | – | none | todo |
 
 ## 40-messaging
@@ -591,7 +593,7 @@ suppliers, branches and logos, and seeded factories over them. Everything of Vel
 
 ### 50.5 entity-catalog
 
-**Scenario.** Bike, Brand, Branch, Customer and Order are entities. An order embeds the bike and the branch as portions, so a report needs no join, and the select boxes of the admin read pairs. A removed product goes to the trash and comes back, every franchise is an isolation, product names are translated, and every write leaves its event in the outbox: a history service hears who moved a repair ticket of the workshop to "in progress" and when, the customer's e-mail protected. The operations team of the rental fleet reads the rentals of several branches at once through `across`, with its permission and a log line per read.
+**Scenario.** Bike, Brand, Branch, Customer and Order are entities. An order embeds the bike and the branch as portions, so a report needs no join, and the select boxes of the admin read pairs; the web shop's GraphQL bike list shows each bike's brand and model as pairs, rendered by one component for any pair. A removed product goes to the trash and comes back, every franchise is an isolation, product names are translated, and every write leaves its event in the outbox: a history service hears who moved a repair ticket of the workshop to "in progress" and when, the customer's e-mail protected. The operations team of the rental fleet reads the rentals of several branches at once through `across`, with its permission and a log line per read.
 
 | Feature | Repo | Tests | Needs | Status |
 | --- | --- | --- | --- | --- |
@@ -600,7 +602,7 @@ suppliers, branches and logos, and seeded factories over them. Everything of Vel
 | Relations embedded as portions: reads without joins | entity | base/example.test [5.1], [5.2] | none | todo |
 | Historical or current, per edge, kept up to date by resumable jobs | entity | base/worker.test [8.1]; base/feeds.test [20.1] | none | todo |
 | What a deleted source does: keep, mark, cascade | entity | base/worker.test [8.2], [8.3] | none | todo |
-| Related values going in and out | entity | base/relations.test [15.2], [15.3] | none | todo |
+| Related values going in and out; a gone record looks like one that never existed | entity | base/relations.test [15.2], [15.3] | none | todo |
 | One read per target entity: batches, request memo, pair caches | entity | base/relations.test [15.4], [15.7] | none | todo |
 | Polymorphic relations | entity | base/relations.test [15.1.2]-[15.1.4] | none | todo |
 | Multi-tenancy that fails closed | entity | base/repo.test [2.2]; base/isolation-keys.test [19.2], [19.3] | none | todo |
@@ -618,6 +620,7 @@ suppliers, branches and logos, and seeded factories over them. Everything of Vel
 | Cache-aside with negative cache, single flight and a revision guard | entity | base/repo.test [2.13], [2.21], [2.24] | redis | todo |
 | Filters from callers, checked; reports in YAML | entity | base/repo.test [2.20]; base/report.test [10.1] | none | todo |
 | Standard HTTP routes and GraphQL fields from the entity | entity | http/api.test [1.1]; graphql/entity-resolver.test [1.1] | none | todo |
+| Pairs in GraphQL: one `Pair` interface, a pair type per entity and per enum list | entity | graphql/pairs.test [2.1]-[2.4] | none | todo |
 | Entity resolvers in one line | graphql | entity graphql/entity-resolver.test [1.1] | none | todo |
 | Loops in the application lifecycle | entity | base/outbox.test [6.5.1], [6.5.2] | none | todo |
 | Lifecycle hooks, observers and notifications (planned) | entity | base/repo.test [2.10] (part) | none | todo |
