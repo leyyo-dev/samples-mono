@@ -828,6 +828,7 @@ suppliers, branches and logos, and seeded factories over them. Everything of Vel
 | Policies on the records a handler returns                  | security | base/policy.test [3.1], [3.2]                     | none     | todo   |
 | Record rules as query filters                              | security | base/record-access.test [14.1], [14.2]            | postgres | todo   |
 | Field access in both directions                            | security | base/field-access.test [4.1]                      | none     | todo   |
+| Field rules inside nested DTOs, lists and records          | security | base/field-access.test [4.1.10]-[4.1.12]          | none     | todo   |
 | Conflicting decorators fail at start                       | security | base/stereotypes.test [15.1]                      | none     | todo   |
 | HTML cleaning and operator injection                       | rule     | sanitize/sanitize.test [1.1], [1.2]               | none     | todo   |
 | Templates that cannot run code (security view)             | template | mustache/mustache.test [1.12], [1.13]             | none     | todo   |
