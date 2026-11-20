@@ -566,7 +566,7 @@ suppliers, branches and logos, and seeded factories over them. Everything of Vel
 
 ### 50.3 newsql
 
-**Scenario.** The chain opens shops in three countries and moves its orders to CockroachDB. During a flash sale, two customers take the last bike at the same moment; the conflict asks for a retry, and the paid one is never taken twice.
+**Scenario.** The chain opens shops in three countries and moves its orders to CockroachDB. During a flash sale, two customers take the last bike at the same moment; the conflict asks for a retry, and the paid one is never taken twice. The ledger's tables ship as migrations with those of PostgreSQL (`leyyo migrate sql --cockroachdb ledger`).
 
 | Feature                                                               | Repo   | Tests                                   | Needs            | Status |
 | --------------------------------------------------------------------- | ------ | --------------------------------------- | ---------------- | ------ |
@@ -574,6 +574,7 @@ suppliers, branches and logos, and seeded factories over them. Everything of Vel
 | Conflicts that ask for a retry, and outcomes that must not be retried | newsql | cockroachdb [3.4]; yugabytedb [3.4]     | cockroachdb      | todo   |
 | A busy cluster is not a down cluster                                  | newsql | base/errors.test [6.1]; tidb [3.2]      | cockroachdb      | todo   |
 | Timeouts that stop the work on the server, schema changes included    | newsql | cockroachdb [3.7]; spanner [3.3.4]      | cockroachdb      | todo   |
+| Migrations of a distributed SQL database, one pod at a time           | newsql | cockroachdb [3.9]; spanner [3.9]        | cockroachdb      | todo   |
 | Spanner's other dialect and features (planned)                        | newsql | –                                       | spanner-emulator | todo   |
 
 ### 50.4 document-stores
