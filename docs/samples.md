@@ -735,19 +735,21 @@ suppliers, branches and logos, and seeded factories over them. Everything of Vel
 
 ### 50.11 graph
 
-**Scenario.** A graph says which parts fit which bikes: cassettes, chains and brakes by groupset and frame. It also answers "customers who bought this helmet also bought".
+**Scenario.** A graph says which parts fit which bikes: cassettes, chains and brakes by groupset and frame. It also answers "customers who bought this helmet also bought". Its constraints and indexes ship as migrations (`leyyo migrate graphdb --neo4j`), and the nightly recomputation runs in one pod under a record lock.
 
-| Feature                                                          | Repo    | Tests                                         | Needs   | Status |
-| ---------------------------------------------------------------- | ------- | --------------------------------------------- | ------- | ------ |
-| Seven graph databases, one setup and one lifecycle               | graphdb | base/database.test [3.1]-[3.5]; neo4j [2]     | neo4j   | todo   |
-| One set of errors for every graph library                        | graphdb | base/database.test [3.4]; neo4j [3.1]         | neo4j   | todo   |
-| Transactions in one shape                                        | graphdb | suite [n.5]; gremlin [3.2]                    | arango  | todo   |
-| A shared suite every driver passes, and a memory graph for tests | graphdb | base/memory.test [6.4]                        | none    | todo   |
-| AWS Neptune with IAM                                             | graphdb | neptune/neptune.test [3.1], [3.2]             | account | todo   |
-| Neo4j integers read whole                                        | graphdb | neo4j/neo4j.test [3.3], [3.5]                 | neo4j   | todo   |
-| Health checks, metrics and hooks per connection                  | graphdb | base/health.test [5.1]; base/hooks.test [8.1] | none    | todo   |
-| Dgraph writes in `execute` (planned)                             | graphdb | –                                             | dgraph  | todo   |
-| Large answers as streams (planned)                               | graphdb | –                                             | neo4j   | todo   |
+| Feature                                                          | Repo    | Tests                                         | Needs                | Status |
+| ---------------------------------------------------------------- | ------- | --------------------------------------------- | -------------------- | ------ |
+| Seven graph databases, one setup and one lifecycle               | graphdb | base/database.test [3.1]-[3.5]; neo4j [2]     | neo4j                | todo   |
+| One set of errors for every graph library                        | graphdb | base/database.test [3.4]; neo4j [3.1]         | neo4j                | todo   |
+| Transactions in one shape                                        | graphdb | suite [n.5]; gremlin [3.2]                    | arango               | todo   |
+| A shared suite every driver passes, and a memory graph for tests | graphdb | base/memory.test [6.4]                        | none                 | todo   |
+| AWS Neptune with IAM                                             | graphdb | neptune/neptune.test [3.1], [3.2]             | account              | todo   |
+| Neo4j integers read whole                                        | graphdb | neo4j/neo4j.test [3.3], [3.5]                 | neo4j                | todo   |
+| Health checks, metrics and hooks per connection                  | graphdb | base/health.test [5.1]; base/hooks.test [8.1] | none                 | todo   |
+| Locks across processes in the graph: `setRecordIf`               | graphdb | base/memory.test [6.6]; neo4j [2.6]           | none (memory); neo4j | todo   |
+| Migrations and seeds of a graph database                         | graphdb | migrate/migrate.test [1.1], [1.2]             | none (memory); neo4j | todo   |
+| Dgraph writes in `execute` (planned)                             | graphdb | –                                             | dgraph               | todo   |
+| Large answers as streams (planned)                               | graphdb | –                                             | neo4j                | todo   |
 
 ### 50.12 wide-column
 
