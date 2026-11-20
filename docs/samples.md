@@ -714,7 +714,7 @@ suppliers, branches and logos, and seeded factories over them. Everything of Vel
 
 ### 50.10 analytics
 
-**Scenario.** Sales per branch and month are reported from ClickHouse; the warehouse's tables and views ship as migrations (`leyyo migrate columnar --clickhouse`), run by one pod under a record lease. The rental e-bikes' battery readings go to a time series database and are read in hourly buckets.
+**Scenario.** Sales per branch and month are reported from ClickHouse; the warehouse's tables and views ship as migrations (`leyyo migrate columnar --clickhouse`), run by one pod under a record lease. The rental e-bikes' battery readings go to a time series database and are read in hourly buckets. Their retention and downsampling rules ship as migrations, once per deploy.
 
 | Feature                                                    | Repo       | Tests                                        | Needs         | Status |
 | ---------------------------------------------------------- | ---------- | -------------------------------------------- | ------------- | ------ |
@@ -738,6 +738,8 @@ suppliers, branches and logos, and seeded factories over them. Everything of Vel
 | A memory database and a shared suite (time series)         | timeseries | base/memory.test [6]                         | none          | todo   |
 | Named connections in the lifecycle (time series)           | timeseries | base/database.test [3.1]-[3.3]               | none          | todo   |
 | Range options: fill, several fields, limit (planned)       | timeseries | –                                            | none          | todo   |
+| Locks and histories beside the series: `setRecordIf`       | timeseries | base/memory.test [6.5]; redis [2.5]          | none          | todo   |
+| Migrations of a time series database, a pod or a job       | timeseries | migrate/migrate.test [1.1], [1.2]            | none          | todo   |
 | Retention and downsampling rules in the setup (planned)    | timeseries | –                                            | redis         | todo   |
 
 ### 50.11 graph
