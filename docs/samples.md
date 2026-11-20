@@ -671,7 +671,7 @@ suppliers, branches and logos, and seeded factories over them. Everything of Vel
 
 ### 50.8 search
 
-**Scenario.** A customer searches "red carbon road bike 54" with filters for size, price and brand; the search index is fed from the outbox, so a new bike is found as soon as it is saved.
+**Scenario.** A customer searches "red carbon road bike 54" with filters for size, price and brand; the search index is fed from the outbox, so a new bike is found as soon as it is saved. A new facet ships as a migration: a new index, the products copied over, the alias switched, once per deploy.
 
 | Feature                                                                   | Repo   | Tests                                                | Needs        | Status |
 | ------------------------------------------------------------------------- | ------ | ---------------------------------------------------- | ------------ | ------ |
@@ -685,6 +685,8 @@ suppliers, branches and logos, and seeded factories over them. Everything of Vel
 | One connection for the database and its search                            | search | postgres/postgres.test [3.1]; mongo/mongo.test [3.1] | postgres     | todo   |
 | A shared suite every driver passes, and a memory engine for tests         | search | base/memory-suite.test [9]                           | none         | todo   |
 | Health checks, metrics and hooks per engine                               | search | base/health.test [5.1]; base/metrics.test [7.1]      | none         | todo   |
+| Locks across processes beside the indexes: `setRecordIf`                  | search | base/memory-suite.test [9.20]; elastic [2.20]        | none         | todo   |
+| Migrations of a search engine, one pod at a time or one job               | search | migrate/migrate.test [1.1], [1.2]                    | none         | todo   |
 
 ### 50.9 vectors-and-llm
 
