@@ -690,7 +690,7 @@ suppliers, branches and logos, and seeded factories over them. Everything of Vel
 
 ### 50.9 vectors-and-llm
 
-**Scenario.** A customer asks: "Which bike for a 1.70 m commuter with hills?" The assistant answers from the product specs and the workshop manual (vectors and RAG), and checks the stock through a tool whose arguments are validated.
+**Scenario.** A customer asks: "Which bike for a 1.70 m commuter with hills?" The assistant answers from the product specs and the workshop manual (vectors and RAG), and checks the stock through a tool whose arguments are validated. A new embedding model ships as a migration: a new collection, the texts embedded again, once per deploy.
 
 | Feature                                                             | Repo   | Tests                                            | Needs             | Status |
 | ------------------------------------------------------------------- | ------ | ------------------------------------------------ | ----------------- | ------ |
@@ -701,6 +701,8 @@ suppliers, branches and logos, and seeded factories over them. Everything of Vel
 | One connection for the SQL, document or cache layer and the vectors | vector | postgres/postgres.test [3.1.4]                   | postgres          | todo   |
 | LangChain retrievers on any store                                   | vector | langchain/langchain.test [2.1]                   | none              | todo   |
 | A shared suite every driver passes, and a memory store for tests    | vector | base/memory.test [6]; sqlite [2]                 | none              | todo   |
+| Locks across processes beside the collections: `setMarkerIf`        | vector | base/memory.test [6.8]; sqlite [2.8]             | none              | todo   |
+| Migrations of a vector store, one pod at a time or one job          | vector | migrate/migrate.test [1.1], [1.2]                | none              | todo   |
 | One API over nine providers                                         | llm    | base/model.test [3.5]; openai/openai.test [3.2]  | ollama or account | todo   |
 | Named connections with DI, lifecycle and config                     | llm    | base/model.test [3.2], [3.9.1]                   | none              | todo   |
 | One set of errors and timeouts that always end                      | llm    | base/model.test [3.4], [3.16]                    | none              | todo   |
