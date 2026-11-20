@@ -709,7 +709,7 @@ suppliers, branches and logos, and seeded factories over them. Everything of Vel
 
 ### 50.10 analytics
 
-**Scenario.** Sales per branch and month are reported from ClickHouse. The rental e-bikes' battery readings go to a time series database and are read in hourly buckets.
+**Scenario.** Sales per branch and month are reported from ClickHouse; the warehouse's tables and views ship as migrations (`leyyo migrate columnar --clickhouse`), run by one pod under a record lease. The rental e-bikes' battery readings go to a time series database and are read in hourly buckets.
 
 | Feature                                                    | Repo       | Tests                                        | Needs         | Status |
 | ---------------------------------------------------------- | ---------- | -------------------------------------------- | ------------- | ------ |
@@ -723,6 +723,8 @@ suppliers, branches and logos, and seeded factories over them. Everything of Vel
 | DuckDB in memory as the test database                      | columnar   | duckdb/duckdb.test [2]                       | none          | todo   |
 | Redshift over the protocol or the Data API, in one package | columnar   | redshift/redshift.test [2], [3]              | account       | todo   |
 | Named connections in the lifecycle (columnar)              | columnar   | base/base.test [3.9]; base/hook.test [7.1]   | none          | todo   |
+| Locks across processes in the warehouse: `setRecordIf`     | columnar   | duckdb/duckdb.test [2.5]; clickhouse [2.5]   | none (duckdb) | todo   |
+| Migrations and seeds of an analytical database             | columnar   | migrate/migrate.test [1.1]-[1.3]             | none (duckdb) | todo   |
 | One point for six time series databases                    | timeseries | base/database.test [3.4]; influx [3.1]       | none (influx) | todo   |
 | One read, raw or in buckets, on every driver               | timeseries | base/database.test [3.7]                     | none          | todo   |
 | Built on the other Leyyo connections                       | timeseries | postgres [3.1]; redis [3.1]                  | postgres      | todo   |
