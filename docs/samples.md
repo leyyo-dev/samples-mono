@@ -801,12 +801,13 @@ suppliers, branches and logos, and seeded factories over them. Everything of Vel
 
 **Scenario.** An order confirmation goes out through the shop's own SMTP relay in development and through Postmark in production, with the receipt as an attachment and the branch as reply-to; the marketing team's newsletter goes through Resend under another name. A test of the checkout reads what the memory connection kept instead of sending mail.
 
-| Feature                                                    | Repo  | Tests                                        | Needs | Status |
-| ---------------------------------------------------------- | ----- | -------------------------------------------- | ----- | ------ |
-| E-mail providers as named connections                      | email | base/contract.test, smtp/smtp.test           | none  | todo   |
-| Messages checked before they leave                         | email | base/wire.test [4.1]-[4.2]                   | none  | todo   |
-| Testing code that sends mail                               | email | base/memory.test [6.1]-[7.1]                 | none  | todo   |
-| Switching the e-mail provider without touching the callers | email | resend, sendgrid, postmark tests [3.1]-[3.2] | none  | todo   |
+| Feature                                                      | Repo  | Tests                                        | Needs | Status |
+| ------------------------------------------------------------ | ----- | -------------------------------------------- | ----- | ------ |
+| E-mail providers as named connections                        | email | base/contract.test, smtp/smtp.test           | none  | todo   |
+| Messages checked before they leave                           | email | base/wire.test [4.1]-[4.2]                   | none  | todo   |
+| Testing code that sends mail                                 | email | base/memory.test [6.1]-[7.1]                 | none  | todo   |
+| Switching the e-mail provider without touching the callers   | email | resend, sendgrid, postmark tests [3.1]-[3.2] | none  | todo   |
+| Cloud APIs that sign every request, without the vendor's SDK | email | tencent, acs, alibaba tests [3.1.1], [3.3.4] | none  | todo   |
 
 ### 50.15 sms
 
@@ -824,16 +825,17 @@ suppliers, branches and logos, and seeded factories over them. Everything of Vel
 
 **Scenario.** A rental is paid on the provider's hosted page: Turkish cards through Craftgate, cards abroad through Stripe under another name, so no card number ever reaches the rental's servers. The deposit is held at pick-up and captured in part at return; a damaged helmet is refunded later, and a refund that timed out is repeated with the same idempotency key. The webhook that says "paid" is verified before the rental is marked paid. A test of the return reads what the memory connection kept instead of charging a card.
 
-| Feature                                               | Repo    | Tests                                                        | Needs   | Status |
-| ----------------------------------------------------- | ------- | ------------------------------------------------------------ | ------- | ------ |
-| Payment providers as named connections                | payment | base/contract.test, stripe/stripe.test [3.1]                 | none    | todo   |
-| Requests and amounts checked before they cost money   | payment | base/base.test [7.1], base/tools.test [6.1]                  | none    | todo   |
-| A hosted checkout instead of a card form              | payment | stripe/stripe.test [3.1.2], every driver's suite.test        | none    | todo   |
-| Hold, capture in part, refund in parts                | payment | base/memory.test [5.1.1]-[5.1.2], stripe/stripe.test [3.1.4] | none    | todo   |
-| Safe to repeat: idempotency keys                      | payment | base/memory.test [5.1.3], base/base.test [7.3.1]             | none    | todo   |
-| Verified webhooks                                     | payment | stripe/stripe.test [3.2], base/tools.test [6.2]              | none    | todo   |
-| Testing code that takes payments                      | payment | base/memory.test [4.1]-[5.1]                                 | none    | todo   |
-| Providers not yet tried on sandbox accounts (planned) | payment | every driver's live.test [4.1]                               | account | todo   |
+| Feature                                               | Repo    | Tests                                                                                    | Needs   | Status |
+| ----------------------------------------------------- | ------- | ---------------------------------------------------------------------------------------- | ------- | ------ |
+| Payment providers as named connections                | payment | base/contract.test, stripe/stripe.test [3.1]                                             | none    | todo   |
+| Requests and amounts checked before they cost money   | payment | base/base.test [7.1], base/tools.test [6.1]                                              | none    | todo   |
+| A hosted checkout instead of a card form              | payment | stripe/stripe.test [3.1.2], every driver's suite.test                                    | none    | todo   |
+| Hold, capture in part, refund in parts                | payment | base/memory.test [5.1.1]-[5.1.2], stripe/stripe.test [3.1.4]                             | none    | todo   |
+| Safe to repeat: idempotency keys                      | payment | base/memory.test [5.1.3], base/base.test [7.3.1]                                         | none    | todo   |
+| Verified webhooks                                     | payment | stripe/stripe.test [3.2], base/tools.test [6.2]                                          | none    | todo   |
+| Providers that sign every request                     | payment | iyzico/iyzico.test [3.4], amazonpay/amazonpay.test [3.3], wechatpay/wechatpay.test [3.4] | none    | todo   |
+| Testing code that takes payments                      | payment | base/memory.test [4.1]-[5.1]                                                             | none    | todo   |
+| Providers not yet tried on sandbox accounts (planned) | payment | every driver's live.test [4.1]                                                           | account | todo   |
 
 ## 60-security
 
