@@ -794,6 +794,17 @@ suppliers, branches and logos, and seeded factories over them. Everything of Vel
 | Waits that never last forever                               | legacy | ssh/ssh.test [3.3]; base/download-guard.test [11.1] | none    | todo   |
 | Systems not yet tried on real servers (planned)             | legacy | ldap, imap [1.1], ftp [3.1]                         | account | todo   |
 
+### 50.14 email
+
+**Scenario.** An order confirmation goes out through the shop's own SMTP relay in development and through Postmark in production, with the receipt as an attachment and the branch as reply-to; the marketing team's newsletter goes through Resend under another name. A test of the checkout reads what the memory connection kept instead of sending mail.
+
+| Feature                                                    | Repo  | Tests                                        | Needs | Status |
+| ---------------------------------------------------------- | ----- | -------------------------------------------- | ----- | ------ |
+| E-mail providers as named connections                      | email | base/contract.test, smtp/smtp.test           | none  | todo   |
+| Messages checked before they leave                         | email | base/wire.test [4.1]-[4.2]                   | none  | todo   |
+| Testing code that sends mail                               | email | base/memory.test [6.1]-[7.1]                 | none  | todo   |
+| Switching the e-mail provider without touching the callers | email | resend, sendgrid, postmark tests [3.1]-[3.2] | none  | todo   |
+
 ## 60-security
 
 ### 60.1 authentication
