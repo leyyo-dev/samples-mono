@@ -82,6 +82,8 @@ suppliers, branches and logos, and seeded factories over them. Everything of Vel
 |              | 50.11 graph               | graph databases                                                              |
 |              | 50.12 wide-column         | wide-column databases                                                        |
 |              | 50.13 legacy-integration  | SFTP, SSH, FTP, LDAP, SOAP, IMAP                                             |
+|              | 50.14 email               | e-mail providers                                                             |
+|              | 50.15 sms                 | SMS providers                                                                |
 | 60-security  | 60.1 authentication       | schemes, JWT, API keys, Basic                                                |
 |              | 60.2 authorization        | permissions, policies, record and field access                               |
 |              | 60.3 caller               | IP, geo, app version, origin, cookies, sessions, CSRF, limits                |
@@ -804,6 +806,18 @@ suppliers, branches and logos, and seeded factories over them. Everything of Vel
 | Messages checked before they leave                         | email | base/wire.test [4.1]-[4.2]                   | none  | todo   |
 | Testing code that sends mail                               | email | base/memory.test [6.1]-[7.1]                 | none  | todo   |
 | Switching the e-mail provider without touching the callers | email | resend, sendgrid, postmark tests [3.1]-[3.2] | none  | todo   |
+
+### 50.15 sms
+
+**Scenario.** A rental reminder and the one-time code of a sign-in go to Turkish numbers through Netgsm under the shop's approved header, and to numbers abroad through Twilio under another name. One reminder reaches two of three customers: the third number is refused and marked unreachable, the other two are sent. A test of the sign-in reads the code the memory connection kept instead of sending an SMS.
+
+| Feature                                            | Repo | Tests                                        | Needs   | Status |
+| -------------------------------------------------- | ---- | -------------------------------------------- | ------- | ------ |
+| SMS providers as named connections                 | sms  | base/contract.test, twilio/twilio.test [3.1] | none    | todo   |
+| Numbers and texts checked before they cost money   | sms  | base/wire.test [4.1]-[4.2]                   | none    | todo   |
+| Some recipients refused, the rest sent             | sms  | base/base.test [5.4], base/memory.test [7.1] | none    | todo   |
+| Testing code that sends SMS                        | sms  | base/memory.test [6.1]-[7.1]                 | none    | todo   |
+| Providers not yet tried on real accounts (planned) | sms  | every driver's live.test [4.1]               | account | todo   |
 
 ## 60-security
 
