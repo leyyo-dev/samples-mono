@@ -84,6 +84,7 @@ suppliers, branches and logos, and seeded factories over them. Everything of Vel
 |              | 50.13 legacy-integration  | SFTP, SSH, FTP, LDAP, SOAP, IMAP                                             |
 |              | 50.14 email               | e-mail providers                                                             |
 |              | 50.15 sms                 | SMS providers                                                                |
+|              | 50.16 payment             | payment providers                                                            |
 | 60-security  | 60.1 authentication       | schemes, JWT, API keys, Basic                                                |
 |              | 60.2 authorization        | permissions, policies, record and field access                               |
 |              | 60.3 caller               | IP, geo, app version, origin, cookies, sessions, CSRF, limits                |
@@ -818,6 +819,21 @@ suppliers, branches and logos, and seeded factories over them. Everything of Vel
 | Some recipients refused, the rest sent             | sms  | base/base.test [5.4], base/memory.test [7.1] | none    | todo   |
 | Testing code that sends SMS                        | sms  | base/memory.test [6.1]-[7.1]                 | none    | todo   |
 | Providers not yet tried on real accounts (planned) | sms  | every driver's live.test [4.1]               | account | todo   |
+
+### 50.16 payment
+
+**Scenario.** A rental is paid on the provider's hosted page: Turkish cards through Craftgate, cards abroad through Stripe under another name, so no card number ever reaches the rental's servers. The deposit is held at pick-up and captured in part at return; a damaged helmet is refunded later, and a refund that timed out is repeated with the same idempotency key. The webhook that says "paid" is verified before the rental is marked paid. A test of the return reads what the memory connection kept instead of charging a card.
+
+| Feature                                               | Repo    | Tests                                                        | Needs   | Status |
+| ----------------------------------------------------- | ------- | ------------------------------------------------------------ | ------- | ------ |
+| Payment providers as named connections                | payment | base/contract.test, stripe/stripe.test [3.1]                 | none    | todo   |
+| Requests and amounts checked before they cost money   | payment | base/base.test [7.1], base/tools.test [6.1]                  | none    | todo   |
+| A hosted checkout instead of a card form              | payment | stripe/stripe.test [3.1.2], every driver's suite.test        | none    | todo   |
+| Hold, capture in part, refund in parts                | payment | base/memory.test [5.1.1]-[5.1.2], stripe/stripe.test [3.1.4] | none    | todo   |
+| Safe to repeat: idempotency keys                      | payment | base/memory.test [5.1.3], base/base.test [7.3.1]             | none    | todo   |
+| Verified webhooks                                     | payment | stripe/stripe.test [3.2], base/tools.test [6.2]              | none    | todo   |
+| Testing code that takes payments                      | payment | base/memory.test [4.1]-[5.1]                                 | none    | todo   |
+| Providers not yet tried on sandbox accounts (planned) | payment | every driver's live.test [4.1]                               | account | todo   |
 
 ## 60-security
 
