@@ -36,7 +36,7 @@ neighbour (the rental fleet, the workshop, the supplier). The tiers grow the sho
 
 Its data comes from `@leyyo/test-velo` (leyyo/test-mono): the cities, people, brands, models,
 suppliers, branches and logos, and seeded factories over them. Everything of Velo is made up; see
-[Velo is made up](https://github.com/leyyonet/test-mono/blob/main/docs/velo.md).
+[Velo is made up](https://github.com/leyyo-dev/test-mono/blob/main/docs/velo.md).
 
 ## Tiers and samples
 
