@@ -69,6 +69,7 @@ suppliers, branches and logos, and seeded factories over them. Everything of Vel
 |              | 40.5 cqrs-commands        | commands over a queue or HTTP                                                |
 |              | 40.6 scheduler            | jobs across pods, remote control                                             |
 |              | 40.7 saga                 | a process over several services with compensations                           |
+|              | 40.8 state-machine        | the states of a document and the moves between them                          |
 | 50-data      | 50.1 sql                  | the SQL drivers, knex, Kysely                                                |
 |              | 50.2 orm-adapters         | Prisma, TypeORM, Mongoose, MikroORM, Drizzle, Sequelize                      |
 |              | 50.3 newsql               | CockroachDB, YugabyteDB, TiDB, Spanner                                       |
@@ -533,7 +534,17 @@ suppliers, branches and logos, and seeded factories over them. Everything of Vel
 
 | Feature                                                   | Repo | Tests                       | Needs | Status |
 | --------------------------------------------------------- | ---- | --------------------------- | ----- | ------ |
-| Placing an order over stock, payment and shipping: a saga | saga | base/saga.test saga-t14–t30 | none  | todo   |
+| Placing an order over stock, payment and shipping: a saga | flow | saga/saga.test saga-t14–t30 | none  | todo   |
+
+### 40.8 state-machine
+
+**Scenario.** The rental fleet's e-bikes are available, rented, in repair or retired. A bike is rented only with enough charge, a repair charges it, and the shop's machine extends the fleet's with a for-sale state.
+
+| Feature                                             | Repo | Tests                               | Needs | Status |
+| --------------------------------------------------- | ---- | ----------------------------------- | ----- | ------ |
+| The states of a rental bike: guards, actions, hooks | flow | fsm/state-machine.test flow-t3–t10  | none  | todo   |
+| Extending a machine with states and moves           | flow | fsm/state-machine.test flow-t11–t12 | none  | todo   |
+| A machine kept as JSON and made again               | flow | fsm/state-machine.test flow-t13–t15 | none  | todo   |
 
 ## 50-data
 
