@@ -538,13 +538,16 @@ suppliers, branches and logos, and seeded factories over them. Everything of Vel
 
 ### 40.8 state-machine
 
-**Scenario.** The rental fleet's e-bikes are available, rented, in repair or retired. A bike is rented only with enough charge, a repair charges it, and the shop's machine extends the fleet's with a for-sale state.
+**Scenario.** The rental fleet's e-bikes are available, reserved, rented, in repair or retired. A bike is rented only with enough charge, a repair charges it, a reservation lapses after two hours, and the shop's machine extends the fleet's with a for-sale state.
 
-| Feature                                             | Repo | Tests                               | Needs | Status |
-| --------------------------------------------------- | ---- | ----------------------------------- | ----- | ------ |
-| The states of a rental bike: guards, actions, hooks | flow | fsm/state-machine.test flow-t3–t10  | none  | todo   |
-| Extending a machine with states and moves           | flow | fsm/state-machine.test flow-t11–t12 | none  | todo   |
-| A machine kept as JSON and made again               | flow | fsm/state-machine.test flow-t13–t15 | none  | todo   |
+| Feature                                                                             | Repo | Tests                                   | Needs | Status |
+| ----------------------------------------------------------------------------------- | ---- | --------------------------------------- | ----- | ------ |
+| The states of a rental bike: guards, actions, hooks                                 | flow | fsm/state-machine.test flow-t3–t10      | none  | todo   |
+| Extending a machine with states and moves                                           | flow | fsm/state-machine.test flow-t11–t12     | none  | todo   |
+| A machine kept as JSON and made again                                               | flow | fsm/state-machine.test flow-t13–t15     | none  | todo   |
+| Moves by their names: events                                                        | flow | fsm/state-machine.test flow-t46–t50     | none  | todo   |
+| A reservation that lapses: timeouts                                                 | flow | fsm/state-machine.test flow-t52–t57     | none  | todo   |
+| The state field of an entity: moves saved with the record, timeouts as delayed jobs | flow | entity/entity-machine.test flow-t60–t65 | none  | todo   |
 
 ## 50-data
 
