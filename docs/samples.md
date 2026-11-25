@@ -558,6 +558,9 @@ suppliers, branches and logos, and seeded factories over them. Everything of Vel
 | --------------------------------------------------------------------------------- | ---- | ---------------------------------------- | ----- | ------ |
 | Connectors the application attaches: schemas from DTOs, ports with kinds, secrets | flow | engine/flow-connectors.test flow-t70–t77 | none  | todo   |
 | One shape for every editor: the flow types                                        | flow | types/types.test flow-t68                | none  | todo   |
+| Running a flow of nodes and ports: references, error edges, a step limit          | flow | engine/flow-engine.test flow-t83–t90     | none  | todo   |
+| Branches and joins: If, Switch, Merge with node ports                             | flow | engine/logic-nodes.test flow-t91–t97     | none  | todo   |
+| Waiting for a bank transfer: Wait, Delay, signals, recovery, retries              | flow | engine/waits.test flow-t99–t104          | none  | todo   |
 
 ## 50-data
 
