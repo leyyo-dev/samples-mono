@@ -70,6 +70,7 @@ suppliers, branches and logos, and seeded factories over them. Everything of Vel
 |              | 40.6 scheduler            | jobs across pods, remote control                                             |
 |              | 40.7 saga                 | a process over several services with compensations                           |
 |              | 40.8 state-machine        | the states of a document and the moves between them                          |
+|              | 40.9 flow-engine          | connectors the application attaches, flows of nodes and ports                |
 | 50-data      | 50.1 sql                  | the SQL drivers, knex, Kysely                                                |
 |              | 50.2 orm-adapters         | Prisma, TypeORM, Mongoose, MikroORM, Drizzle, Sequelize                      |
 |              | 50.3 newsql               | CockroachDB, YugabyteDB, TiDB, Spanner                                       |
@@ -548,6 +549,15 @@ suppliers, branches and logos, and seeded factories over them. Everything of Vel
 | Moves by their names: events                                                        | flow | fsm/state-machine.test flow-t46–t50     | none  | todo   |
 | A reservation that lapses: timeouts                                                 | flow | fsm/state-machine.test flow-t52–t57     | none  | todo   |
 | The state field of an entity: moves saved with the record, timeouts as delayed jobs | flow | entity/entity-machine.test flow-t60–t65 | none  | todo   |
+
+### 40.9 flow-engine
+
+**Scenario.** The web shop confirms an order with a flow: an email to the customer through a connector the shop attaches, a bounced email leading to an SMS. The palette of the shop's editor lists the connectors with their forms and ports.
+
+| Feature                                                                           | Repo | Tests                                    | Needs | Status |
+| --------------------------------------------------------------------------------- | ---- | ---------------------------------------- | ----- | ------ |
+| Connectors the application attaches: schemas from DTOs, ports with kinds, secrets | flow | engine/flow-connectors.test flow-t70–t77 | none  | todo   |
+| One shape for every editor: the flow types                                        | flow | types/types.test flow-t68                | none  | todo   |
 
 ## 50-data
 
