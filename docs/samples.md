@@ -554,13 +554,15 @@ suppliers, branches and logos, and seeded factories over them. Everything of Vel
 
 **Scenario.** The web shop confirms an order with a flow: an email to the customer through a connector the shop attaches, a bounced email leading to an SMS. The palette of the shop's editor lists the connectors with their forms and ports.
 
-| Feature                                                                           | Repo | Tests                                    | Needs | Status |
-| --------------------------------------------------------------------------------- | ---- | ---------------------------------------- | ----- | ------ |
-| Connectors the application attaches: schemas from DTOs, ports with kinds, secrets | flow | engine/flow-connectors.test flow-t70–t77 | none  | todo   |
-| One shape for every editor: the flow types                                        | flow | types/types.test flow-t68                | none  | todo   |
-| Running a flow of nodes and ports: references, error edges, a step limit          | flow | engine/flow-engine.test flow-t83–t90     | none  | todo   |
-| Branches and joins: If, Switch, Merge with node ports                             | flow | engine/logic-nodes.test flow-t91–t97     | none  | todo   |
-| Waiting for a bank transfer: Wait, Delay, signals, recovery, retries              | flow | engine/waits.test flow-t99–t104          | none  | todo   |
+| Feature                                                                           | Repo | Tests                                                                       | Needs | Status |
+| --------------------------------------------------------------------------------- | ---- | --------------------------------------------------------------------------- | ----- | ------ |
+| Connectors the application attaches: schemas from DTOs, ports with kinds, secrets | flow | engine/flow-connectors.test flow-t70–t77                                    | none  | todo   |
+| One shape for every editor: the flow types                                        | flow | types/types.test flow-t68                                                   | none  | todo   |
+| Running a flow of nodes and ports: references, error edges, a step limit          | flow | engine/flow-engine.test flow-t83–t90                                        | none  | todo   |
+| Branches and joins: If, Switch, Merge with node ports                             | flow | engine/logic-nodes.test flow-t91–t97                                        | none  | todo   |
+| Waiting for a bank transfer: Wait, Delay, signals, recovery, retries              | flow | engine/waits.test flow-t99–t104                                             | none  | todo   |
+| Loops and joins: Foreach, While, Merge any that stops late branches               | flow | engine/loops.test flow-t106–t108                                            | none  | todo   |
+| Flow runs on entities, waits as delayed jobs, one recovery host                   | flow | entity/entity-flow-store.test flow-t115–t117; base/base.test flow-t110–t113 | none  | todo   |
 
 ## 50-data
 
