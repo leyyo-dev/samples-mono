@@ -536,6 +536,8 @@ suppliers, branches and logos, and seeded factories over them. Everything of Vel
 | Feature                                                   | Repo | Tests                       | Needs | Status |
 | --------------------------------------------------------- | ---- | --------------------------- | ----- | ------ |
 | Placing an order over stock, payment and shipping: a saga | flow | saga/saga.test saga-t14–t30 | none  | todo   |
+| Waiting for a bank transfer, with deadlines: saga waits   | flow | saga/saga.test saga-t38–t43 | none  | todo   |
+| A person handles a failed saga run; saga metrics          | flow | saga/saga.test saga-t45–t47 | none  | todo   |
 
 ### 40.8 state-machine
 
@@ -564,6 +566,15 @@ suppliers, branches and logos, and seeded factories over them. Everything of Vel
 | Loops and joins: Foreach, While, Merge any that stops late branches               | flow | engine/loops.test flow-t106–t108                                            | none  | todo   |
 | Flow runs on entities, waits as delayed jobs, one recovery host                   | flow | entity/entity-flow-store.test flow-t115–t117; base/base.test flow-t110–t113 | none  | todo   |
 | Flow runs on every pod: a queue of runs and drive(runId)                          | flow | engine/queue.test flow-t121–t123                                            | none  | todo   |
+| A flow for every order: triggers and JSON Schemas checked with Ajv                | flow | engine/triggers.test flow-t126–t128                                         | none  | todo   |
+| Made ids for nodes and edges, steps counted by port kind                          | flow | engine/metrics-ids.test flow-t130–t131                                      | none  | todo   |
+| Drafts, published and archived versions of a flow                                 | flow | entity/flow-blueprints.test flow-t133–t136                                  | none  | todo   |
+| One payment flow that every flow calls: FlowCall, depth, cycles, cancel           | flow | engine/calls.test flow-t140–t146                                            | none  | todo   |
+| An expense claim a manager approves: human tasks and the inbox                    | flow | engine/tasks.test flow-t148–t153; entity/entity-task-store.test flow-t155   | none  | todo   |
+| Trying a flow before it is published: samples, scenarios, a trace                 | flow | engine/simulate.test flow-t156–t160                                         | none  | todo   |
+| Prices from tables: lookups and decision tables                                   | flow | engine/tables.test flow-t162–t164                                           | none  | todo   |
+| Totals without code: JSONata expressions                                          | flow | expression/expression.test flow-t166–t168                                   | none  | todo   |
+| A partner's code, isolated: the Code node in QuickJS                              | flow | code/code.test flow-t170–t172                                               | none  | todo   |
 
 ## 50-data
 
