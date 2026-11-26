@@ -563,6 +563,7 @@ suppliers, branches and logos, and seeded factories over them. Everything of Vel
 | Waiting for a bank transfer: Wait, Delay, signals, recovery, retries              | flow | engine/waits.test flow-t99–t104                                             | none  | todo   |
 | Loops and joins: Foreach, While, Merge any that stops late branches               | flow | engine/loops.test flow-t106–t108                                            | none  | todo   |
 | Flow runs on entities, waits as delayed jobs, one recovery host                   | flow | entity/entity-flow-store.test flow-t115–t117; base/base.test flow-t110–t113 | none  | todo   |
+| Flow runs on every pod: a queue of runs and drive(runId)                          | flow | engine/queue.test flow-t121–t123                                            | none  | todo   |
 
 ## 50-data
 
