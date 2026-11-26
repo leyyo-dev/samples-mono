@@ -362,15 +362,17 @@ their ids (`samples-t1` to `samples-t21`), new ones take `nvl-t` ids.
 
 ### 20.4 streams-and-uploads
 
-**Scenario.** The accountant exports every order of the year as NDJSON, and a customer follows a repair's status over server-sent events. Product photos upload within size limits, invoices download as PDFs, and the redirect after payment never leads to another host.
+**Scenario.** The accountant exports every order of the year as NDJSON, and a customer follows a repair's status over server-sent events. Product photos upload within size limits, checked before and after their bytes; the workshop's repair videos upload in chunks from a tablet and resume after a cut; invoices download as PDFs, and the redirect after payment never leads to another host.
 
-| Feature                                                   | Repo   | Tests                                                         | Needs | Status |
-| --------------------------------------------------------- | ------ | ------------------------------------------------------------- | ----- | ------ |
-| Streams with back pressure: NDJSON and server-sent events | server | suite server-t92, server-t94; base/http.test server-t205–t207 | none  | todo   |
-| Bodies and uploads within limits, refused cleanly         | server | base/http.test server-t154, server-t220–t223                  | none  | todo   |
-| Timeouts against slow clients, and a shutdown that drains | server | suite server-t118; base/http.test server-t232–t235            | none  | todo   |
-| Redirects that never lead away, and downloads             | server | base/http.test server-t194–t196, server-t211–t214             | none  | todo   |
-| An abort signal when the client goes away (planned)       | server | suite server-t95 (part)                                       | none  | todo   |
+| Feature                                                   | Repo   | Tests                                                                                                          | Needs                  | Status |
+| --------------------------------------------------------- | ------ | -------------------------------------------------------------------------------------------------------------- | ---------------------- | ------ |
+| Streams with back pressure: NDJSON and server-sent events | server | suite server-t92, server-t94; base/http.test server-t205–t207                                                  | none                   | todo   |
+| Bodies and uploads within limits, refused cleanly         | server | base/http.test server-t154, server-t220–t223                                                                   | none                   | todo   |
+| Timeouts against slow clients, and a shutdown that drains | server | suite server-t118; base/http.test server-t232–t235                                                             | none                   | todo   |
+| Redirects that never lead away, and downloads             | server | base/http.test server-t194–t196, server-t211–t214                                                              | none                   | todo   |
+| An abort signal when the client goes away (planned)       | server | suite server-t95 (part)                                                                                        | none                   | todo   |
+| Large uploads that survive a cut                          | file   | chunked/memory.test file-t4–t19; chunked/tus-client.test file-t20–t21; chunked-sql/sql-store.test file-t31–t33 | none (postgres, minio) | todo   |
+| One upload rule, checked before and after the bytes       | file   | upload/rules.test bucket-t231–t251; probe/file-prober.test                                                     | none                   | todo   |
 
 ### 20.5 api-docs
 
