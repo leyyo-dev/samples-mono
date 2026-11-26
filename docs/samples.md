@@ -362,17 +362,22 @@ their ids (`samples-t1` to `samples-t21`), new ones take `nvl-t` ids.
 
 ### 20.4 streams-and-uploads
 
-**Scenario.** The accountant exports every order of the year as NDJSON, and a customer follows a repair's status over server-sent events. Product photos upload within size limits, checked before and after their bytes; the workshop's repair videos upload in chunks from a tablet and resume after a cut; invoices download as PDFs, and the redirect after payment never leads to another host.
+**Scenario.** The accountant exports every order of the year as NDJSON, and a customer follows a repair's status over server-sent events. Product photos upload within size limits, checked before and after their bytes; the workshop's repair videos upload in chunks from a tablet and resume after a cut; a bike's cover photo goes to Velo's own file service through its file hook, and the bike claims it when it is saved; invoices download as PDFs, and the redirect after payment never leads to another host.
 
-| Feature                                                   | Repo   | Tests                                                                                                          | Needs                  | Status |
-| --------------------------------------------------------- | ------ | -------------------------------------------------------------------------------------------------------------- | ---------------------- | ------ |
-| Streams with back pressure: NDJSON and server-sent events | server | suite server-t92, server-t94; base/http.test server-t205–t207                                                  | none                   | todo   |
-| Bodies and uploads within limits, refused cleanly         | server | base/http.test server-t154, server-t220–t223                                                                   | none                   | todo   |
-| Timeouts against slow clients, and a shutdown that drains | server | suite server-t118; base/http.test server-t232–t235                                                             | none                   | todo   |
-| Redirects that never lead away, and downloads             | server | base/http.test server-t194–t196, server-t211–t214                                                              | none                   | todo   |
-| An abort signal when the client goes away (planned)       | server | suite server-t95 (part)                                                                                        | none                   | todo   |
-| Large uploads that survive a cut                          | file   | chunked/memory.test file-t4–t19; chunked/tus-client.test file-t20–t21; chunked-sql/sql-store.test file-t31–t33 | none (postgres, minio) | todo   |
-| One upload rule, checked before and after the bytes       | file   | upload/rules.test bucket-t231–t251; probe/file-prober.test                                                     | none                   | todo   |
+| Feature                                                       | Repo   | Tests                                                                                                                             | Needs                  | Status |
+| ------------------------------------------------------------- | ------ | --------------------------------------------------------------------------------------------------------------------------------- | ---------------------- | ------ |
+| Streams with back pressure: NDJSON and server-sent events     | server | suite server-t92, server-t94; base/http.test server-t205–t207                                                                     | none                   | todo   |
+| Bodies and uploads within limits, refused cleanly             | server | base/http.test server-t154, server-t220–t223                                                                                      | none                   | todo   |
+| Timeouts against slow clients, and a shutdown that drains     | server | suite server-t118; base/http.test server-t232–t235                                                                                | none                   | todo   |
+| Redirects that never lead away, and downloads                 | server | base/http.test server-t194–t196, server-t211–t214                                                                                 | none                   | todo   |
+| An abort signal when the client goes away (planned)           | server | suite server-t95 (part)                                                                                                           | none                   | todo   |
+| Large uploads that survive a cut                              | file   | chunked/memory.test file-t4–t19; chunked/tus-client.test file-t20–t21; chunked-sql/sql-store.test file-t31–t33                    | none (postgres, minio) | todo   |
+| One upload rule, checked before and after the bytes           | file   | upload/rules.test bucket-t231–t251; probe/file-prober.test                                                                        | none                   | todo   |
+| A file a record keeps, in a file service of the company's own | file   | base/hook.test file-t56–t61; chunked/hook.test file-t62–t64; entity-mono base/files.test entity-t624–t627, suite entity-t621–t623 | none                   | todo   |
+| A download that resumes, caches and never lies about its type | file   | download/download.test file-t79–t86; download/byte-ranges.test file-t87–t88; base/file-names.test file-t76–t78                    | none                   | todo   |
+| Several files as one zip, streamed                            | file   | download/download.test file-t84; download/zip-writer.test file-t89–t90                                                            | none                   | todo   |
+| Export the orders to CSV or Excel without a buffer            | file   | download/export.test file-t93–t94; download/csv-format.test file-t91; xlsx/xlsx.test file-t95–t96                                 | none                   | todo   |
+| Uploads straight to the bucket                                | file   | direct/direct.test file-t98–t101, file-t103; direct/minio.test file-t102                                                          | none (minio)           | todo   |
 
 ### 20.5 api-docs
 
