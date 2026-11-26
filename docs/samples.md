@@ -533,11 +533,12 @@ suppliers, branches and logos, and seeded factories over them. Everything of Vel
 
 **Scenario.** A customer buys a bike: the branch reserves it, the card is charged, the cargo is booked. When the cargo company refuses, the payment is refunded and the bike goes back on the shelf.
 
-| Feature                                                   | Repo | Tests                       | Needs | Status |
-| --------------------------------------------------------- | ---- | --------------------------- | ----- | ------ |
-| Placing an order over stock, payment and shipping: a saga | flow | saga/saga.test saga-t14–t30 | none  | todo   |
-| Waiting for a bank transfer, with deadlines: saga waits   | flow | saga/saga.test saga-t38–t43 | none  | todo   |
-| A person handles a failed saga run; saga metrics          | flow | saga/saga.test saga-t45–t47 | none  | todo   |
+| Feature                                                   | Repo | Tests                                      | Needs       | Status |
+| --------------------------------------------------------- | ---- | ------------------------------------------ | ----------- | ------ |
+| Placing an order over stock, payment and shipping: a saga | flow | saga/saga.test saga-t14–t30                | none        | todo   |
+| Waiting for a bank transfer, with deadlines: saga waits   | flow | saga/saga.test saga-t38–t43                | none        | todo   |
+| A person handles a failed saga run; saga metrics          | flow | saga/saga.test saga-t45–t47                | none        | todo   |
+| A saga that waits for days, on Temporal                   | flow | saga-temporal/temporal.test flow-t174–t177 | my-temporal | todo   |
 
 ### 40.8 state-machine
 
