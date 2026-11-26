@@ -568,12 +568,15 @@ suppliers, branches and logos, and seeded factories over them. Everything of Vel
 | Loops and joins: Foreach, While, Merge any that stops late branches               | flow | engine/loops.test flow-t106–t108                                                | none  | todo   |
 | Flow runs on entities, waits as delayed jobs, one recovery host                   | flow | entity/entity-flow-store.test flow-t115–t117; base/base.test flow-t110–t113     | none  | todo   |
 | Flow runs on every pod: a queue of runs and drive(runId)                          | flow | engine/queue.test flow-t121–t123                                                | none  | todo   |
+| Timeouts of isolated records: a job in the record's own isolation                 | flow | entity/isolated-machine.test flow-t205                                          | none  | todo   |
 | A flow for every order: triggers and JSON Schemas checked with Ajv                | flow | engine/triggers.test flow-t126–t128                                             | none  | todo   |
 | Made ids for nodes and edges, steps counted by port kind                          | flow | engine/metrics-ids.test flow-t130–t131                                          | none  | todo   |
 | Drafts, published and archived versions of a flow                                 | flow | entity/flow-blueprints.test flow-t133–t136                                      | none  | todo   |
 | One payment flow that every flow calls: FlowCall, depth, cycles, cancel           | flow | engine/calls.test flow-t140–t146                                                | none  | todo   |
 | An expense claim a manager approves: human tasks and the inbox                    | flow | engine/tasks.test flow-t148–t153, t182; entity/entity-task-store.test flow-t155 | none  | todo   |
 | A claim nobody answers: reminders, snooze, escalations                            | flow | engine/tasks.test flow-t200–t202, t204                                          | none  | todo   |
+| Deadlines in working hours, and who did what: calendar and task log               | flow | engine/tasks.test flow-t212–t213                                                | none  | todo   |
+| Flows that move between environments: export, preflight, import                   | flow | engine/calls.test flow-t206–t208; entity/flow-blueprints.test flow-t210–t211    | none  | todo   |
 | Trying a flow before it is published: samples, scenarios, a trace                 | flow | engine/simulate.test flow-t156–t160, t185                                       | none  | todo   |
 | Every failure tried in CI: scenarios, callees, kept samples                       | flow | engine/simulate.test flow-t196–t197; entity/flow-blueprints.test flow-t198      | none  | todo   |
 | Prices from tables: lookups and decision tables                                   | flow | engine/tables.test flow-t162–t164                                               | none  | todo   |
