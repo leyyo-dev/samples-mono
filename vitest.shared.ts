@@ -34,6 +34,8 @@ interface LeyyoTestFiles {
   readonly coverageExclude?: readonly string[];
   /** Run once before the test files, e.g. a build that several test files start from. */
   readonly globalSetup?: readonly string[];
+  /** Whether a run that finds no test file passes (the root, before the first sample). */
+  readonly passWithNoTests?: boolean;
 }
 
 /**
@@ -58,6 +60,7 @@ export function defineLeyyoConfig(files: LeyyoTestFiles): ReturnType<typeof defi
         silent: 'passed-only',
         setupFiles: [fileURLToPath(new URL('vitest.setup.ts', import.meta.url))],
         globalSetup: [...(files.globalSetup ?? [])],
+        passWithNoTests: files.passWithNoTests ?? false,
         reporters: ['tree'],
         environment: 'node',
         globals: false,

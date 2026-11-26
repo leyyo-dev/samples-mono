@@ -15,10 +15,10 @@ each feature.
 - **A sample** is one runnable project (`samples-mono/workspaces/<tier>-<name>`), with its own
   README that links to the use cases it shows. It runs on memory drivers first, then, when it shows
   a real server, on the containers of the docker catalog (`my-<name>`).
-- **A comparison sample** (tier 05) keeps each application in a workspace of its own below the
-  sample (`workspaces/05-<name>/leyyo`, `workspaces/05-<name>/nest`), since each framework builds
-  with its own decorators; the sample's own workspace holds the scenario suite that sends the same
-  requests to both.
+- **The comparison samples** (tier 05) live in leyyo/nest-vs-leyyo-mono, a repository of their
+  own: one topic per folder, its NestJS and Leyyo applications in workspaces of their own (each
+  framework builds with its own decorators) and a third workspace with the scenarios that send the
+  same requests to both.
 - **An entry** is one feature the sample must show:
   - **Feature:** the heading of its use case;
   - **Repo:** the repository whose `docs/use-cases.md` holds it;
@@ -47,7 +47,7 @@ suppliers, branches and logos, and seeded factories over them. Everything of Vel
 | Tier         | Sample                    | Shows                                                                        |
 | ------------ | ------------------------- | ---------------------------------------------------------------------------- |
 | 00-start     | 00.1 first-service        | `npm create leyyo`, one route, a DTO, an error, a test                       |
-| 05-compare   | 05.1 nest-pitfalls        | the same requests to NestJS and Leyyo, and what each answers                 |
+| 05-compare   | 05.1 nest-pitfalls        | moved to leyyo/nest-vs-leyyo-mono: NestJS and Leyyo, topic by topic          |
 | 10-core      | 10.1 decorators           | the registry, decorator rules, parametric bases, FQNs, stereotypes           |
 |              | 10.2 types-and-dtos       | type expressions, generics, enums, interfaces as DTOs, rules on types        |
 |              | 10.3 rules-and-pipes      | validators, pipes, asserts, zod, formats                                     |
@@ -125,45 +125,35 @@ suppliers, branches and logos, and seeded factories over them. Everything of Vel
 
 ## 05-compare
 
-Samples that run NestJS next to Leyyo on the same routes, so a claim about NestJS is a test that
-both frameworks answer. NestJS runs as its documentation sets it up, neither crippled nor tuned:
-design is compared to design, bugs to bugs. Where NestJS does not show a reported pitfall on its
-current major, the test records what it does instead.
+The comparison with NestJS moved to its own repository, leyyo/nest-vs-leyyo-mono
+([leyyo-dev/nest-vs-leyyo-mono](https://github.com/leyyo-dev/nest-vs-leyyo-mono)), on 2026-11-26:
+one workspace per topic, each with a NestJS and a Leyyo application of Velo's web shop and the
+scenarios that send both the same requests. NestJS runs as its documentation sets it up, neither
+crippled nor tuned. Its README has the full table of what each framework answers; the tests keep
+their ids (`samples-t1` to `samples-t21`), new ones take `nvl-t` ids.
 
 ### 05.1 nest-pitfalls
 
-**Scenario.** The web shop's routes run twice, on NestJS and on Leyyo, over the same bikes,
-customers and branches of Velo. A customer orders bikes, filters the catalog, changes a nickname,
-signs up and reviews a bike; the front page shows the bike of the week and a branch shows the bikes
-on its floor. One scenario suite sends every request to both applications and asserts what each
-answers. The sample is `workspaces/05-nest-pitfalls`: the applications in `leyyo/` and `nest/`, the
-suite in `test/`. The pitfalls come from the NestJS complaints of 2026-11-26 (Stack Overflow,
-GitHub issues of nestjs and typestack, blogs). The second round runs variants of both
-applications: the shop's live news over WebSocket, its order and repair events on Kafka
-(`my-kafka-test`), a stock count every two seconds on two replicas (`my-postgres`), staff pages
-behind a token with an audit interceptor, the workshop's in-process events, and a SIGTERM while a
-slow report runs.
-
-| Feature                                                                           | Repo      | Tests                                                       | Needs    | Status |
-| --------------------------------------------------------------------------------- | --------- | ----------------------------------------------------------- | -------- | ------ |
-| A6 nested DTO arrays checked without `@ValidateNested` (samples-t2)               | common    | core/dto.test common-t472; core/infer.test common-t752      | none     | done   |
-| A7 `?inStock=false` read as false (samples-t3, samples-t4)                        | common    | core/types.test common-t1098                                | none     | done   |
-| A8 `T \| undefined` and `T \| null` apart (samples-t5)                            | common    | core/types.test common-t1102                                | none     | done   |
-| A9 unknown fields stripped, or rejected per DTO (samples-t6, samples-t7)          | common    | core/pipeline.test common-t885; base/http.test server-t157  | none     | done   |
-| A10 the answer is a whitelist (samples-t10)                                       | common    | core/handler.test common-t631                               | none     | done   |
-| A11 circular answers cut by `@Output` or named (samples-t11, samples-t12)         | common    | core/handler.test common-t633                               | none     | done   |
-| A14 a fixed segment wins over `/:id` in any order (samples-t9)                    | server    | base/route-checks.test server-t255; server-suite server-t83 | none     | done   |
-| A1 a dependency nobody provides fails the start by its name (samples-t13)         | common    | core/di.test common-t448, common-t449                       | none     | done   |
-| C1 a body that is no object (open, todo server-366; samples-t8)                   | server    | –                                                           | none     | done   |
-| A21 WebSocket authentication on connect (samples-t14)                             | websocket | ws/auth.test websocket-t44, websocket-t47–t49               | none     | done   |
-| A22 broker messages checked by their DTO (samples-t15)                            | broker    | broker-t118, broker-t124; queue-t70                         | kafka    | done   |
-| A23 the call context in consumers (samples-t16)                                   | broker    | broker-t115; scheduler-t70, scheduler-t104                  | kafka    | done   |
-| A24 retries and dead letters without hand-written code (samples-t17)              | broker    | broker-t293, broker-t99                                     | kafka    | done   |
-| A25 a cron job runs once across replicas (samples-t18)                            | scheduler | scheduler-t38, scheduler-t49, scheduler-t195                | postgres | done   |
-| A28 shutdown drains running requests (samples-t19; records a drain defect)        | app       | app-t128; server-t124                                       | none     | done   |
-| A15 an interceptor around the whole call sees the guards' errors (samples-t20)    | common    | core/handler.test common-t672–t674                          | none     | done   |
-| A26 an in-process event handler that throws (samples-t21)                         | app       | events/local-events.test app-t72                            | none     | done   |
-| A27 GraphQL: batched fields against N+1, guards per field, resolver calls counted | graphql   | graphql-t39, graphql-t44, graphql-t75                       | none     | todo   |
+| Feature                                                                           | Repo      | Topic of nest-vs-leyyo-mono             | Needs    | Status |
+| --------------------------------------------------------------------------------- | --------- | --------------------------------------- | -------- | ------ |
+| A6 nested DTO arrays checked without `@ValidateNested` (samples-t2)               | common    | `workspaces/validation`                 | none     | done   |
+| A7 `?inStock=false` read as false (samples-t3, samples-t4)                        | common    | `workspaces/validation`                 | none     | done   |
+| A8 `T \| undefined` and `T \| null` apart (samples-t5)                            | common    | `workspaces/validation`                 | none     | done   |
+| A9 unknown fields stripped, or rejected per DTO (samples-t6, samples-t7)          | common    | `workspaces/validation`                 | none     | done   |
+| C1 a body that is no object: one 422 at `$` (samples-t8)                          | server    | `workspaces/validation`                 | none     | done   |
+| A10 the answer is a whitelist (samples-t10)                                       | common    | `workspaces/output-routes`              | none     | done   |
+| A11 circular answers cut by `@Output` or named (samples-t11, samples-t12)         | common    | `workspaces/output-routes`              | none     | done   |
+| A14 a fixed segment wins over `/:id` in any order (samples-t9)                    | server    | `workspaces/output-routes`              | none     | done   |
+| A1 a dependency nobody provides fails the start by its name (samples-t13)         | common    | `workspaces/di`                         | none     | done   |
+| A21 WebSocket authentication on connect (samples-t14)                             | websocket | `workspaces/websocket`                  | none     | done   |
+| A22 broker messages checked by their DTO (samples-t15)                            | broker    | `workspaces/messaging`                  | kafka    | done   |
+| A23 the call context in consumers (samples-t16)                                   | broker    | `workspaces/messaging`                  | kafka    | done   |
+| A24 retries and dead letters without hand-written code (samples-t17)              | broker    | `workspaces/messaging`                  | kafka    | done   |
+| A25 a cron job runs once across replicas (samples-t18)                            | scheduler | `workspaces/cron`                       | postgres | done   |
+| A28 shutdown drains running requests (samples-t19; records a drain defect)        | app       | `workspaces/shutdown`                   | none     | done   |
+| A15 an interceptor around the whole call sees the guards' errors (samples-t20)    | common    | `workspaces/interceptor`                | none     | done   |
+| A26 an in-process event handler that throws (samples-t21)                         | app       | `workspaces/cqrs`                       | none     | done   |
+| A27 GraphQL: batched fields against N+1, guards per field, expected errors logged | graphql   | `workspaces/graphql` (nvl-t1 to nvl-t5) | none     | done   |
 
 ## 10-core
 

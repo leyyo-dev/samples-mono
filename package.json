@@ -22,16 +22,12 @@
     "name": "Mustafa Yelmer"
   },
   "type": "module",
-  "workspaces": [
-    "workspaces/05-nest-pitfalls/leyyo",
-    "workspaces/05-nest-pitfalls/nest",
-    "workspaces/05-nest-pitfalls"
-  ],
+  "workspaces": [],
   "engines": {
     "node": ">=24"
   },
   "scripts": {
-    "build": "npm run build --workspaces --if-present",
+    "build": "[ \"$(npm query .workspace)\" = '[]' ] || npm run build --workspaces --if-present",
     "test": "vitest run",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
@@ -41,10 +37,10 @@
     "test:coverage": "vitest run --coverage",
     "check": "npm run x:type && npm run lint && npm run format && npm run knip && npm run test",
     "fix": "npm run format:fix && npm run lint:fix",
-    "clean": "npm run clean --workspaces --if-present",
+    "clean": "[ \"$(npm query .workspace)\" = '[]' ] || npm run clean --workspaces --if-present",
     "knip": "knip",
     "prepare": "git config core.hooksPath .githooks || exit 0",
-    "x:type": "tsc -p tsconfig.json && npm run x:type --workspaces"
+    "x:type": "tsc -p tsconfig.json && { [ \"$(npm query .workspace)\" = '[]' ] || npm run x:type --workspaces; }"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

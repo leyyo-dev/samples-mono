@@ -40,14 +40,14 @@ Everything of Velo is made up; see
 
 ## Samples
 
-| Folder                              | Package                              | What it shows                                            |
-| ----------------------------------- | ------------------------------------ | -------------------------------------------------------- |
-| `workspaces/05-nest-pitfalls`       | `@leyyo/samples-nest-pitfalls`       | NestJS pitfalls, side by side: the scenario suite        |
-| `workspaces/05-nest-pitfalls/leyyo` | `@leyyo/samples-nest-pitfalls-leyyo` | the web shop routes on Leyyo, memory stores              |
-| `workspaces/05-nest-pitfalls/nest`  | `@leyyo/samples-nest-pitfalls-nest`  | the same routes on NestJS 12 with its default validation |
+No sample is written yet; the plan is `docs/samples.md`. Each sample will be a workspace of its own
+in `workspaces/<tier>-<name>`, listed in the root `workspaces`, with a README of its own on how to
+run it. Every package is private: samples are run and read, never published.
 
-Every package is private: samples are run and read, never published. Each sample has a README
-of its own with how to run it.
+The comparison with NestJS (tier 05) lives in a repository of its own,
+[leyyo-dev/nest-vs-leyyo-mono](https://github.com/leyyo-dev/nest-vs-leyyo-mono): one workspace per
+topic, each with a NestJS and a Leyyo application and the scenarios that send both the same
+requests.
 
 ## Commands
 
