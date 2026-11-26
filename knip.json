@@ -1,0 +1,11 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "workspaces": {
+    "workspaces/05-nest-pitfalls/leyyo": {
+      "entry": ["src/main.ts", "src/index.ts", "src/a*.main.ts", "src/a*/*.ts"]
+    },
+    "workspaces/05-nest-pitfalls/nest": {
+      "entry": ["src/main.ts", "src/a*.main.ts"]
+    }
+  }
+}

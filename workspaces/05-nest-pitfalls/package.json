@@ -1,0 +1,46 @@
+{
+  "name": "@leyyo/samples-nest-pitfalls",
+  "version": "1.0.0",
+  "private": true,
+  "description": "NestJS pitfalls, side by side: the same requests to a NestJS and a Leyyo application of the Velo web shop, and what each answers",
+  "keywords": [
+    "leyyo",
+    "samples",
+    "velo",
+    "nestjs",
+    "comparison",
+    "typescript",
+    "x-bare-app",
+    "x-mr-child"
+  ],
+  "homepage": "https://github.com/leyyo-dev/samples-mono#readme",
+  "bugs": {
+    "url": "https://github.com/leyyo-dev/samples-mono/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/leyyo-dev/samples-mono.git",
+    "directory": "workspaces/05-nest-pitfalls"
+  },
+  "license": "ISC",
+  "author": {
+    "name": "Mustafa Yelmer"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "x:type": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@leyyo/test-velo": "^2.0.21",
+    "@types/pg": "^8.23.1",
+    "@types/ws": "^8.18.2",
+    "kafkajs": "^2.2.4",
+    "pg": "^8.23.1",
+    "ws": "^8.23.0"
+  }
+}
