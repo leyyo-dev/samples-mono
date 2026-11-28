@@ -14,7 +14,8 @@ each feature.
   tiers; each sample uses only what the tiers above it showed, plus its own topic.
 - **A sample** is one runnable project (`samples-mono/workspaces/<tier>-<name>`), with its own
   README that links to the use cases it shows. It runs on memory drivers first, then, when it shows
-  a real server, on the containers of the docker catalog (`my-<name>`).
+  a real server, on the containers of the leyyo catalog (`ly-<name>`, `test-containers/README.md` of
+  leyyo/docker-compose).
 - **The comparison samples** (tier 05) live in leyyo/nest-vs-leyyo-mono, a repository of their
   own: one topic per folder, its NestJS and Leyyo applications in workspaces of their own (each
   framework builds with its own decorators) and a third workspace with the scenarios that send the
@@ -583,7 +584,7 @@ their ids (`samples-t1` to `samples-t21`), new ones take `nvl-t` ids.
 | Waiting for a bank transfer, with deadlines: saga waits       | flow | saga/saga.test saga-t38–t43                                   | none        | todo   |
 | A person handles a failed saga run; saga metrics              | flow | saga/saga.test saga-t45–t47                                   | none        | todo   |
 | A payment through a queue, its result in the saga: awaitReply | flow | saga/saga.test saga-t49–t51, t53–t54; saga-temporal flow-t193 | none        | todo   |
-| A saga that waits for days, on Temporal                       | flow | saga-temporal/temporal.test flow-t174–t177, t186–t192         | my-temporal | todo   |
+| A saga that waits for days, on Temporal                       | flow | saga-temporal/temporal.test flow-t174–t177, t186–t192         | ly-temporal | todo   |
 
 ### 40.8 state-machine
 
