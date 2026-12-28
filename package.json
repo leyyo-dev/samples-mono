@@ -36,7 +36,7 @@
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
     "check": "npm run x:type && npm run lint && npm run format && npm run knip && npm run test",
-    "fix": "npm run format:fix && npm run lint:fix",
+    "fix": "npm run lint:fix && npm run format:fix",
     "clean": "[ \"$(npm query .workspace)\" = '[]' ] || npm run clean --workspaces --if-present",
     "knip": "knip",
     "prepare": "git config core.hooksPath .githooks || exit 0",
