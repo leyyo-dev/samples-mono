@@ -16,7 +16,7 @@ each feature.
   README that links to the use cases it shows. It runs on memory drivers first, then, when it shows
   a real server, on the containers of the leyyo catalog (`ly-<name>`, `test-containers/README.md` of
   leyyo/docker-compose).
-- **The comparison samples** (tier 05) live in leyyo/nest-vs-leyyo-mono, a repository of their
+- **The comparison samples** (tier 05) live in leyyo/vs-nest-mono, a repository of their
   own: one topic per folder, its NestJS and Leyyo applications in workspaces of their own (each
   framework builds with its own decorators) and a third workspace with the scenarios that send the
   same requests to both.
@@ -48,7 +48,7 @@ suppliers, branches and logos, and seeded factories over them. Everything of Vel
 | Tier         | Sample                    | Shows                                                                        |
 | ------------ | ------------------------- | ---------------------------------------------------------------------------- |
 | 00-start     | 00.1 first-service        | `npm create leyyo`, one route, a DTO, an error, a test                       |
-| 05-compare   | 05.1 nest-pitfalls        | moved to leyyo/nest-vs-leyyo-mono: NestJS and Leyyo, topic by topic          |
+| 05-compare   | 05.1 nest-pitfalls        | moved to leyyo/vs-nest-mono: NestJS and Leyyo, topic by topic          |
 | 10-core      | 10.1 decorators           | the registry, decorator rules, parametric bases, FQNs, stereotypes           |
 |              | 10.2 types-and-dtos       | type expressions, generics, enums, interfaces as DTOs, rules on types        |
 |              | 10.3 rules-and-pipes      | validators, pipes, asserts, zod, formats                                     |
@@ -126,8 +126,8 @@ suppliers, branches and logos, and seeded factories over them. Everything of Vel
 
 ## 05-compare
 
-The comparison with NestJS moved to its own repository, leyyo/nest-vs-leyyo-mono
-([leyyo-dev/nest-vs-leyyo-mono](https://github.com/leyyo-dev/nest-vs-leyyo-mono)), on 2026-11-26:
+The comparison with NestJS moved to its own repository, leyyo/vs-nest-mono
+([leyyo-dev/vs-nest-mono](https://github.com/leyyo-dev/vs-nest-mono)), on 2026-11-26:
 one workspace per topic, each with a NestJS and a Leyyo application of Velo's web shop and the
 scenarios that send both the same requests. NestJS runs as its documentation sets it up, neither
 crippled nor tuned. Its README has the full table of what each framework answers; the tests keep
@@ -135,7 +135,7 @@ their ids (`samples-t1` to `samples-t21`), new ones take `nvl-t` ids.
 
 ### 05.1 nest-pitfalls
 
-| Feature                                                                           | Repo      | Topic of nest-vs-leyyo-mono             | Needs    | Status |
+| Feature                                                                           | Repo      | Topic of vs-nest-mono             | Needs    | Status |
 | --------------------------------------------------------------------------------- | --------- | --------------------------------------- | -------- | ------ |
 | A6 nested DTO arrays checked without `@ValidateNested` (samples-t2)               | common    | `workspaces/validation`                 | none     | done   |
 | A7 `?inStock=false` read as false (samples-t3, samples-t4)                        | common    | `workspaces/validation`                 | none     | done   |

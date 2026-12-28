@@ -45,7 +45,7 @@ in `workspaces/<tier>-<name>`, listed in the root `workspaces`, with a README of
 run it. Every package is private: samples are run and read, never published.
 
 The comparison with NestJS (tier 05) lives in a repository of its own,
-[leyyo-dev/nest-vs-leyyo-mono](https://github.com/leyyo-dev/nest-vs-leyyo-mono): one workspace per
+[leyyo-dev/vs-nest-mono](https://github.com/leyyo-dev/vs-nest-mono): one workspace per
 topic, each with a NestJS and a Leyyo application and the scenarios that send both the same
 requests.
 
