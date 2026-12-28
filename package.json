@@ -29,8 +29,8 @@
   "scripts": {
     "build": "[ \"$(npm query .workspace)\" = '[]' ] || npm run build --workspaces --if-present",
     "test": "vitest run",
-    "lint": "eslint .",
-    "lint:fix": "eslint . --fix",
+    "lint": "leyyo-build lint",
+    "lint:fix": "leyyo-build lint --fix",
     "format": "prettier --check .",
     "format:fix": "prettier --write .",
     "test:watch": "vitest",
@@ -44,7 +44,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
-    "@leyyo/build": "^2.0.68",
+    "@leyyo/build": "^2.0.85",
     "@leyyo/cli-eslint": "^2.0.53",
     "@leyyo/cli-ts": "^2.0.47",
     "@leyyo/test": "^2.0.43",
