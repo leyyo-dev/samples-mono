@@ -20,6 +20,8 @@
 <!-- banner:end -->
 <!-- prettier-ignore-end -->
 
+_Example applications that demonstrate how to use Leyyo packages._
+
 🟩 leyyo
 🟩 monorepo
 🟩 samples
